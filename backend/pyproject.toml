@@ -1,0 +1,22 @@
+[project]
+name = "smp-alkautsar-backend"
+version = "0.1.0"
+description = "Backend Django + DRF untuk Website SMP Muhammadiyah Al-Kautsar PK"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0,<7.0",
+    "djangorestframework>=3.17",
+    "djangorestframework-simplejwt",
+    "django-cors-headers",
+    "drf-spectacular",
+    "dj-database-url",
+    "psycopg[binary]",
+    "whitenoise",
+    "gunicorn",
+    "pillow",
+    "python-dotenv",
+    "django-storages[s3]",
+]
+
+[tool.uv]
+package = false

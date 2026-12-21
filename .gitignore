@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python / Django / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.sqlite3
+db.sqlite3
+backend/staticfiles/
+backend/media/
+
+# Node / Vite / Frontend
+node_modules/
+frontend/dist/
+frontend/.next/
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
