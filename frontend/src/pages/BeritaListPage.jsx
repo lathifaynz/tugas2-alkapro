@@ -82,9 +82,11 @@ export default function BeritaListPage() {
       <PageHeader
         eyebrow="Kabar Sekolah"
         title="Berita & Kegiatan"
-        description={`Menampilkan ${totalCount} berita terbit${
-          query ? ` untuk kata kunci "${query}"` : ""
-        }.`}
+        description={
+          query
+            ? `Hasil pencarian untuk "${query}".`
+            : "Informasi terbaru seputar kegiatan, prestasi, dan perkembangan SMP Muhammadiyah Al-Kautsar PK."
+        }
       >
         <form onSubmit={handleSearchSubmit} className="flex w-full gap-2 md:w-96">
           <div className="relative flex-1">

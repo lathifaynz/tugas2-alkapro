@@ -11,9 +11,12 @@ Catatan:
   dengan data riil hasil wawancara dan catat sumbernya di README.md.
 """
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+WIB = ZoneInfo("Asia/Jakarta")
 
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
@@ -393,36 +396,231 @@ class Command(BaseCommand):
             self.stdout.write("Berita sudah ada, melewati.")
             return
 
-        now = timezone.now()
-        # 7 berita terbit (agar pagination 6/halaman bisa diuji langsung pada halaman 1 & 2) + 1 draf
-        for idx in range(1, 8):
+        data_berita = [
+            {
+                "judul": "PTI UMS Kenalkan Inovasi Virtual Reality kepada Siswa SMP Muh Al-Kautsar",
+                "tanggal": datetime(2026, 11, 4, 9, 0, tzinfo=WIB),
+                "foto": "berita3.webp",
+                "ringkasan": (
+                    "Program Studi PTI FKIP UMS mengenalkan teknologi Virtual Reality (VR) menggunakan "
+                    "Meta Quest 2 serta platform Roblox sebagai media edukasi kepada 288 siswa SMP Muhammadiyah Al-Kautsar PK Kartasura."
+                ),
+                "isi": (
+                    "SURAKARTA — Universitas Muhammadiyah Surakarta (UMS) terus memperkenalkan inovasi "
+                    "teknologi pendidikan kepada masyarakat melalui pengembangan media pembelajaran interaktif. "
+                    "Salah satunya dilakukan Program Studi Pendidikan Teknik Informatika (PTI) FKIP UMS dengan "
+                    "mengenalkan teknologi Virtual Reality (VR) dan pemanfaatan platform Roblox sebagai media "
+                    "edukasi kepada 288 siswa SMP Muhammadiyah Al-Kautsar Program Khusus (PK) Kartasura.\n\n"
+                    "Kegiatan yang berlangsung pada Kamis (29/10/2026) di lingkungan PTI UMS tersebut memberikan "
+                    "kesempatan kepada para siswa untuk mengenal perkembangan teknologi digital sekaligus mencoba "
+                    "secara langsung berbagai karya inovatif yang dikembangkan di lingkungan program studi. "
+                    "Ketua Program Studi PTI UMS, Sukirman, S.T., M.T., Ph.D., mengapresiasi antusiasme "
+                    "SMP Muhammadiyah Al-Kautsar PK dalam memperkenalkan perkembangan teknologi informasi kepada "
+                    "peserta didik sejak dini.\n\n"
+                    "Dalam sesi pengenalan VR menggunakan perangkat Meta Quest 2, siswa diperkenalkan dengan "
+                    "karya PTI UMS seperti Jelajah PTI UMS, UMSverse, serta HajiMu VR sebagai media simulasi "
+                    "pembelajaran ibadah haji secara interaktif. Selain itu, mahasiswa PTI UMS Marchelin Revalino "
+                    "juga memaparkan potensi platform Roblox untuk mengembangkan kemampuan pemrograman, desain 3D, "
+                    "dan pembuatan konten digital melalui peta virtual Kampus 1 UMS.\n\n"
+                    "Pihak sekolah berharap kunjungan ini membuka wawasan siswa bahwa teknologi digital dapat "
+                    "dimanfaatkan bukan hanya untuk konsumsi, melainkan untuk menghasilkan karya yang bernilai edukatif.\n\n"
+                    "Sumber: RRI.co.id (4 November 2026)"
+                ),
+            },
+            {
+                "judul": "Penuh Ceria dan Disiplin, Seluruh Siswa SMP Muhammadiyah Al-Kautsar PK Kartasura Sukses Gelar Kemah Hizbul Wathan 2026",
+                "tanggal": datetime(2026, 9, 1, 9, 0, tzinfo=WIB),
+                "foto": "berita1.webp",
+                "ringkasan": (
+                    "Ratusan pandu muda kelas 7, 8, dan 9 SMP Muhammadiyah Al-Kautsar PK Kartasura mengikuti "
+                    "Kemah Hizbul Wathan 2026 bertema 'Kemah Ceria Namun Disiplin' di Agrowisata Kampung Karet, Karanganyar."
+                ),
+                "isi": (
+                    "KARANGANYAR — Suasana sejuk Agrowisata Kampung Karet, Ngargoyoso, Karanganyar, menjadi saksi "
+                    "keseruan dan kedisiplinan ratusan pandu muda SMP Muhammadiyah Al-Kautsar PK Kartasura. Selama "
+                    "dua hari, Kamis hingga Jumat (27–28 Agustus 2026), seluruh siswa-siswi kelas 7, 8, dan 9 "
+                    "berkumpul dan membaur dalam agenda tahunan Kemah Hizbul Wathan (HW).\n\n"
+                    "Mengusung tema 'Kemah Ceria Namun Disiplin', kegiatan ini dirancang untuk membentuk karakter "
+                    "kader yang mandiri, tangguh, dan berakhlak mulia tanpa melupakan esensi kegembiraan dalam "
+                    "belajar di alam terbuka. Rangkaian acara diawali Upacara Pembukaan, pendirian tenda, orientasi "
+                    "medan, serta pembiasaan shalat berjamaah dan tadarus Al-Qur'an secara tertib.\n\n"
+                    "Keceriaan kian terasa pada sesi fun games interaktif yang melatih kerja sama tim, komunikasi, "
+                    "dan kepemimpinan antarjenjang kelas. Puncak kemeriahan berlangsung pada Kamis malam melalui "
+                    "Malam Keakraban, Api Unggun, dan Pentas Seni (Pensi) yang menampilkan ragam Tari Tradisional "
+                    "Nusantara oleh perwakilan kelas 7, 8, dan 9.\n\n"
+                    "Pembina Hizbul Wathan menyampaikan bahwa perpaduan keceriaan, seni, dan kedisiplinan ibadah "
+                    "menjadi kunci utama pembentukan karakter mandiri, tangkas, dan cinta budaya pada siswa.\n\n"
+                    "Sumber: alkapro.id (1 September 2026)"
+                ),
+            },
+            {
+                "judul": "Mahasiswa PLP 2 UMS Dampingi Siswa Unjuk Bakat di FORTASI SMP Muhammadiyah Al-Kautsar",
+                "tanggal": datetime(2026, 8, 12, 9, 0, tzinfo=WIB),
+                "foto": "berita7.jpeg",
+                "ringkasan": (
+                    "Sebanyak 23 mahasiswa PLP 2 UMS mendampingi rangkaian Forum Ta'aruf dan Orientasi Siswa (FORTASI) "
+                    "SMP Muhammadiyah Al-Kautsar PK Kartasura yang diramaikan unjuk ekstrakurikuler dan market day."
+                ),
+                "isi": (
+                    "SURAKARTA — Sebanyak 23 mahasiswa program PLP 2 UMS meramaikan rangkaian Forum Ta'aruf dan "
+                    "Orientasi Siswa (FORTASI) SMP Muhammadiyah Al-Kautsar PK Kartasura, Sukoharjo. Para mahasiswa "
+                    "PLP UMS mendampingi beragam aksi kreatif peserta didik baru sekaligus mengawal penampilan "
+                    "ekstrakurikuler dan bazar karya siswa.\n\n"
+                    "Sejumlah ekstrakurikuler tampil memukau di hadapan siswa baru, mulai dari Hizbul Wathan, "
+                    "Tapak Suci, panahan, seni tari, seni musik, hingga English Club. Atmosfer FORTASI semakin "
+                    "meriah dengan kehadiran bazar atau market day yang menjajakan aneka kuliner dan produk "
+                    "kreativitas mandiri siswa.\n\n"
+                    "Kepala SMP Muhammadiyah Al-Kautsar PK Kartasura, Muhammad Rifqi Nugroho, M.Pd., mengapresiasi "
+                    "kontribusi peserta PLP 2 UMS dan berpesan agar mahasiswa memanfaatkan momentum tersebut untuk "
+                    "menyerap ilmu kepemimpinan, manajemen sekolah, dan keteladanan pendidik. Mahasiswa Prodi "
+                    "Pendidikan Biologi UMS, Mariya Sarah Alhawa, menilai FORTASI menjadi wadah nyata membangun "
+                    "suasana belajar menyenangkan serta melatih kepercayaan diri siswa.\n\n"
+                    "Kontributor: Fika · Editor: Akmal\n"
+                    "Sumber: pwmjateng.com (12 Agustus 2026)"
+                ),
+            },
+            {
+                "judul": "SMP Muhammadiyah Al-Kautsar PK Kartasura Sukoharjo Gelar Gempita Gerak Nusantara",
+                "tanggal": datetime(2025, 12, 12, 9, 0, tzinfo=WIB),
+                "foto": "berita4.jpg",
+                "ringkasan": (
+                    "Sebanyak 349 siswa kelas 7, 8, dan 9 menampilkan 50 tarian tradisional Nusantara selama "
+                    "dua hari dalam ajang Gempita Gerak Nusantara di Luwes Kartasura, Sukoharjo."
+                ),
+                "isi": (
+                    "SUKOHARJO — Ratusan siswa SMP Muhammadiyah Al-Kautsar PK, Gumpang, Kartasura, Sukoharjo, "
+                    "mengikuti kegiatan Gempita Gerak Nusantara bertema 'Merayakan Gerak Menghidupkan Budaya' "
+                    "selama 2 hari mulai Jumat (12/12/2025) di Luwes Kartasura, Sukoharjo.\n\n"
+                    "Acara dibuka oleh Kepala Sekolah SMP Muhammadiyah Al-Kautsar PK Kartasura, Muhammad Rifqi "
+                    "Nugroho, M.Pd. Total 349 siswa tampil membawakan 30 tarian tradisional pada hari pertama "
+                    "(kelas 7 dan 8) serta 20 tarian pada hari kedua (kelas 9), di antaranya Tari Sitreng dari "
+                    "Jawa Barat, Tari Mapa Denda dari Sulawesi, dan Tari Indang dari Sumatra Barat.\n\n"
+                    "Kepala sekolah menyampaikan bahwa kegiatan ini merupakan bentuk aktualisasi pembelajaran "
+                    "untuk mengapresiasi potensi non-akademik siswa sekaligus menanamkan kecintaan dan pemahaman "
+                    "terhadap filosofi budaya Indonesia.\n\n"
+                    "Sumber: indonnesianews.com (12 Desember 2025)"
+                ),
+            },
+            {
+                "judul": "Kegiatan Lomba 17-an Siswa dan Siswi SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "tanggal": datetime(2025, 8, 16, 9, 0, tzinfo=WIB),
+                "foto": "berita2.jpg",
+                "ringkasan": (
+                    "Memperingati HUT ke-80 RI, SMP Muhammadiyah Al-Kautsar PK Kartasura bersama mahasiswa "
+                    "PLP 2 UMS menggelar berbagai lomba kekompakan dan sportivitas siswa."
+                ),
+                "isi": (
+                    "KARTASURA — Dalam rangka memperingati Hari Kemerdekaan Republik Indonesia ke-80, "
+                    "SMP Muhammadiyah Al-Kautsar PK Kartasura menggelar lomba 17-an yang meriah dan penuh "
+                    "keceriaan. Seluruh rangkaian perlombaan dikelola dan dipandu langsung oleh Mahasiswa "
+                    "PLP 2 Universitas Muhammadiyah Surakarta (UMS) yang sedang melaksanakan program pengabdian "
+                    "di sekolah.\n\n"
+                    "Berbagai perlombaan seru diikuti dengan antusias oleh siswa-siswi, di antaranya:\n"
+                    "- Estafet Gelas — menguji kekompakan dan koordinasi antaranggota tim.\n"
+                    "- Estafet Sarung — menuntut kelincahan dan kerja sama yang solid.\n"
+                    "- Estafet Sedotan — mengasah konsentrasi serta keterampilan motorik halus.\n"
+                    "- Tiup Gelas — menguji strategi, ketangkasan, dan kekuatan tiupan.\n\n"
+                    "Kegiatan ini tidak hanya menghadirkan suasana persaudaraan yang hangat, tetapi juga menjadi "
+                    "sarana pembelajaran nilai sportivitas, kerja sama, dan semangat juang sejalan dengan makna "
+                    "kemerdekaan.\n\n"
+                    "Sumber: alkapro.id (16 Agustus 2025)"
+                ),
+            },
+            {
+                "judul": "Keren! SMP Muhammadiyah Al-Kautsar PK Panen Prestasi Tingkat Nasional",
+                "tanggal": datetime(2023, 6, 5, 9, 0, tzinfo=WIB),
+                "foto": "berita5.webp",
+                "ringkasan": (
+                    "Siswa SMP Muhammadiyah Al-Kautsar PK Kartasura meraih 7 gelar juara nasional dalam ajang "
+                    "lomba Section 2023 'Do Your Best, Do Your Gloryedu' yang diselenggarakan SMA Al Islam Surakarta."
+                ),
+                "isi": (
+                    "SUKOHARJO — Menjelang penilaian akhir semester, siswa SMP Muhammadiyah Al-Kautsar Program "
+                    "Khusus, Kartasura, Sukoharjo menorehkan prestasi membanggakan tingkat nasional pada ajang "
+                    "lomba Section 2023 bertema 'Do Your Best, Do Your Gloryedu' yang diadakan SMA Al Islam Surakarta.\n\n"
+                    "Daftar perolehan prestasi siswa SMP Muhammadiyah Al-Kautsar PK:\n"
+                    "1. Juara 1 Lomba Fun Art: Myiesha Nafeeza Ayu\n"
+                    "2. Juara 1 Lomba Pidato Bahasa Arab: Felissiya Nur Aulia\n"
+                    "3. Juara 1 Lomba Reportase: Annebila Bilqis Azzahra\n"
+                    "4. Juara 1 Lomba Speech: Khumaira Kirani Widodo\n"
+                    "5. Juara 2 Lomba Fun Art: Aqila Khanza Hafizah\n"
+                    "6. Juara 3 Lomba Kreasi Barang Bekas: Cellenia Eka Elysia\n"
+                    "7. Juara 3 Lomba Story Telling: Mayana Chaerunnisa Shannon\n\n"
+                    "Risqy Fatma, guru pendamping lomba pidato Bahasa Arab, mengungkapkan bahwa capaian tersebut "
+                    "melampaui target dan menjadi motivasi agar siswa terus berani berkompetisi serta memberikan "
+                    "usaha terbaik.\n\n"
+                    "Sumber: muhammadiyahsolo.com (5 Juni 2023)"
+                ),
+            },
+            {
+                "judul": "Tunjang Kreativitas Siswa, SMP Muhammadiyah Al-Kautsar PK Bersama FKIP UMS Adakan Pelatihan Ecoprint dan Macrame",
+                "tanggal": datetime(2023, 5, 22, 9, 0, tzinfo=WIB),
+                "foto": "berita6.webp",
+                "ringkasan": (
+                    "Dalam rangka proyek Merdeka Belajar, siswa kelas 7 dan 8 mengikuti pelatihan Ecoprint dan "
+                    "Macrame bersama dosen dan praktisi Prodi Pendidikan Biologi FKIP UMS."
+                ),
+                "isi": (
+                    "SUKOHARJO — Dalam rangka melaksanakan proyek Merdeka Belajar, siswa SMP Muhammadiyah "
+                    "Al-Kautsar Program Khusus (PK) bersama Prodi Pendidikan Biologi FKIP UMS melaksanakan "
+                    "pelatihan Ecoprint dan Macrame setiap hari Jumat selama tiga minggu pada Mei 2023.\n\n"
+                    "Pelatihan Ecoprint bagi siswa kelas 7 dilaksanakan di halaman sekolah dengan praktik "
+                    "memanfaatkan bahan alam untuk menciptakan motif pada kain (baju, hijab, totebag), "
+                    "sedangkan kelas 8 mengikuti pelatihan Macrame di ruang serbaguna untuk membuat simpul "
+                    "dekorasi ruangan. Pemateri dari FKIP UMS, Sean dan Dr. Triastuti Rahayu, menyampaikan "
+                    "bahwa kegiatan ini menumbuhkan kreativitas, kewirausahaan, serta pemanfaatan sumber daya "
+                    "alam bernilai ekonomis yang ditutup dengan pameran karya siswa.\n\n"
+                    "Ditulis oleh: Irawan (Guru SMP Muhammadiyah Al-Kautsar PK)\n"
+                    "Sumber: muhammadiyahsolo.com (22 Mei 2023)"
+                ),
+            },
+            {
+                "judul": "Siap Hadapi Ujian Akhir, SMP Muhammadiyah Al-Kautsar PK Selenggarakan MABIT dan Spiritual Building",
+                "tanggal": datetime(2023, 4, 18, 9, 0, tzinfo=WIB),
+                "foto": "berita8.jpg",
+                "ringkasan": (
+                    "Menjelang ujian akhir dan penghujung Ramadhan, siswa kelas 9 mengikuti MABIT dan "
+                    "Spiritual Building Training bertema 'Ramadhanku Berkualitas, Belajarku Tuntas'."
+                ),
+                "isi": (
+                    "SUKOHARJO — Memasuki penghujung Ramadhan dan menjelang ujian akhir, siswa kelas 9 "
+                    "SMP Muhammadiyah Al-Kautsar Program Khusus, Kartasura, Sukoharjo mengikuti agenda Malam "
+                    "Bina Iman dan Taqwa (MABIT) serta Spiritual Building Training (SBT) bersama Ust. Andie "
+                    "Kusuma Brata pada Sabtu (15/4/2023).\n\n"
+                    "Mengusung tema 'Ramadhanku Berkualitas, Belajarku Tuntas', kegiatan dua hari satu malam "
+                    "ini bertujuan membentuk kesiapan mental dan motivasi belajar siswa menjelang ujian akhir. "
+                    "Kepala Sekolah Muhammad Rifqi Nugroho, M.Pd., mengajak siswa membiasakan amal saleh sejak "
+                    "remaja, sementara ketua panitia Syaifullah, S.Pd., menambahkan bahwa kegiatan ini juga "
+                    "menjadi sarana latihan i'tikaf di malam ganjil akhir Ramadhan.\n\n"
+                    "Pada waktu yang sama, siswa kelas 7 melaksanakan i'tikaf di Masjid Fadlurrahman UMS dan "
+                    "siswa kelas 8 di Masjid PCM Kartasura.\n\n"
+                    "Kontributor: Irawan · Editor: M. Taufiq Ulinuha\n"
+                    "Sumber: pwmjateng.com (18 April 2023)"
+                ),
+            },
+        ]
+
+        for item in data_berita:
             berita = Berita(
-                judul=f"Dokumentasi Kegiatan Sekolah #{idx} (Menunggu Data Riil Wawancara)",
-                ringkasan=(
-                    f"Ringkasan sementara kegiatan #{idx} SMP Muhammadiyah Al-Kautsar PK. "
-                    "Akan diganti dengan berita riil bersumber resmi setelah wawancara."
-                ),
-                isi=(
-                    f"Artikel ini adalah data sementara nomor {idx} untuk pengujian tampilan "
-                    "pagination, pencarian, dan detail berita. Seluruh isi berita akan diganti "
-                    "dengan data riil SMP Muhammadiyah Al-Kautsar PK yang dicatat sumbernya di README."
-                ),
-                tanggal_terbit=now - timedelta(days=idx * 3),
+                judul=item["judul"],
+                ringkasan=item["ringkasan"],
+                isi=item["isi"],
+                tanggal_terbit=item["tanggal"],
                 status=Berita.Status.TERBIT,
             )
-            berita_img = load_or_create_image(f"berita-{idx}.png", (0, 125, 80), f"Berita {idx}")
+            berita_img = load_or_create_image(item["foto"], (0, 125, 80), item["judul"][:24])
             berita.gambar_sampul.save(berita_img.name, berita_img, save=False)
             berita.save()
 
-        # 1 berita draf untuk memastikan tidak muncul di endpoint publik
+        # 1 berita draf internal untuk pengujian filter berita terbit vs draf di dashboard /kelola
         Berita.objects.create(
-            judul="Draf Rencana Liputan Hasil Wawancara Sekolah",
-            ringkasan="Berita ini masih berstatus draf dan hanya tampil di dashboard pengurus.",
-            isi="Konten draf internal pengurus untuk pengujian filter berita terbit vs draf pada API.",
-            tanggal_terbit=now,
+            judul="Draf Persiapan Penerimaan Siswa Baru (PSB) 2027/2028",
+            ringkasan="Draf internal pengumuman persiapan PSB SMP Muhammadiyah Al-Kautsar PK (belum diterbitkan).",
+            isi="Konten draf internal pengurus untuk memastikan berita berstatus draf tidak tampil di halaman publik dan hanya dapat dikelola melalui dashboard pengurus.",
+            tanggal_terbit=timezone.now(),
             status=Berita.Status.DRAF,
         )
-        self.stdout.write("  + 7 Berita terbit & 1 Draf dibuat.")
+        self.stdout.write(f"  + {len(data_berita)} Berita terbit & 1 Draf dibuat.")
 
     def _seed_agenda(self):
         if Agenda.objects.exists():
