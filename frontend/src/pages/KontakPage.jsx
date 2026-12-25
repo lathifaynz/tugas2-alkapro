@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { ApiError, kirimPesan } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSite } from "../components/Layout";
+import PageHeader from "../components/PageHeader";
 
 const INITIAL_FORM = {
   nama: "",
@@ -68,201 +69,227 @@ export default function KontakPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-          Hubungi Kami
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Kontak &amp; Kirim Pesan
-        </h1>
-        <p className="mt-2 text-base text-slate-600">
-          Punya pertanyaan seputar program sekolah, kegiatan, atau layanan
-          informasi? Silakan hubungi kontak resmi atau kirim pesan melalui
-          formulir di bawah ini.
-        </p>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Hubungi Kami"
+        title="Kontak & Kirim Pesan"
+        description="Punya pertanyaan seputar program sekolah, kegiatan, atau pendaftaran? Hubungi sekretariat atau kirim pesan langsung."
+      />
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-5">
-        {/* Info Kontak */}
-        <div className="space-y-4 lg:col-span-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-bold text-emerald-900">
-              Informasi Sekretariat
-            </h2>
-            <ul className="mt-5 space-y-4 text-sm text-slate-700">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <span className="block font-semibold text-slate-900">Alamat</span>
-                  <span>{profil?.alamat || "Belum tersedia"}</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <span className="block font-semibold text-slate-900">Telepon</span>
-                  <span>{profil?.telepon || "Belum tersedia"}</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <span className="block font-semibold text-slate-900">Email Resmi</span>
-                  <span>{profil?.email || "Belum tersedia"}</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <span className="block font-semibold text-slate-900">Jam Layanan</span>
-                  <span>{profil?.jam_layanan || "Belum tersedia"}</span>
-                </div>
-              </li>
-            </ul>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-5">
+          {/* Info Kontak */}
+          <div className="space-y-6 lg:col-span-2">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20">
+              <div className="relative">
+                <h2 className="text-2xl font-extrabold text-white">
+                  Informasi Sekretariat
+                </h2>
+                <p className="mt-2 text-sm text-emerald-100/85">
+                  Silakan hubungi kami pada jam operasional sekolah.
+                </p>
+
+                <ul className="mt-7 space-y-5 text-[15px] text-emerald-50">
+                  <li className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Alamat
+                      </span>
+                      <span className="mt-0.5 block leading-relaxed">
+                        {profil?.alamat || "Belum tersedia"}
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Telepon / WhatsApp Resmi
+                      </span>
+                      <span className="mt-0.5 block">
+                        {profil?.telepon || "Belum tersedia"}
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Email Resmi
+                      </span>
+                      <span className="mt-0.5 block">
+                        {profil?.email || "Belum tersedia"}
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                      <Clock className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Jam Layanan
+                      </span>
+                      <span className="mt-0.5 block leading-relaxed">
+                        {profil?.jam_layanan || "Belum tersedia"}
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Formulir Kontak */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-3">
-          <h2 className="text-lg font-bold text-emerald-900">Kirim Pesan</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Semua kolom wajib diisi. Pesan minimal 20 karakter.
-          </p>
+          {/* Formulir Kontak */}
+          <div className="card-elevated rounded-3xl p-7 sm:p-10 lg:col-span-3">
+            <h2 className="text-2xl font-extrabold text-emerald-950">
+              Kirim Pesan
+            </h2>
+            <p className="mt-1.5 text-[15px] text-slate-500">
+              Semua kolom wajib diisi. Isi pesan minimal 20 karakter.
+            </p>
 
-          {successMsg && (
-            <div className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-              <span>{successMsg}</span>
-            </div>
-          )}
+            {successMsg && (
+              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-[15px] font-medium text-emerald-900">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                <span>{successMsg}</span>
+              </div>
+            )}
 
-          {generalError && (
-            <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              {generalError}
-            </div>
-          )}
+            {generalError && (
+              <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-[15px] font-medium text-red-800">
+                {generalError}
+              </div>
+            )}
 
-          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="nama"
+                    className="block text-sm font-bold text-slate-700"
+                  >
+                    Nama Lengkap
+                  </label>
+                  <input
+                    id="nama"
+                    name="nama"
+                    type="text"
+                    value={form.nama}
+                    onChange={handleChange}
+                    placeholder="Nama Anda"
+                    className={`mt-2 w-full rounded-xl border px-4 py-3 text-base focus:ring-2 focus:outline-none ${
+                      fieldErrors.nama
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                        : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
+                    }`}
+                  />
+                  {fieldErrors.nama && (
+                    <p className="mt-1.5 text-sm font-medium text-red-600">
+                      {firstError(fieldErrors.nama)}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-bold text-slate-700"
+                  >
+                    Alamat Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="nama@email.com"
+                    className={`mt-2 w-full rounded-xl border px-4 py-3 text-base focus:ring-2 focus:outline-none ${
+                      fieldErrors.email
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                        : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
+                    }`}
+                  />
+                  {fieldErrors.email && (
+                    <p className="mt-1.5 text-sm font-medium text-red-600">
+                      {firstError(fieldErrors.email)}
+                    </p>
+                  )}
+                </div>
+              </div>
+
               <div>
                 <label
-                  htmlFor="nama"
-                  className="block text-sm font-semibold text-slate-700"
+                  htmlFor="subjek"
+                  className="block text-sm font-bold text-slate-700"
                 >
-                  Nama Lengkap
+                  Subjek
                 </label>
                 <input
-                  id="nama"
-                  name="nama"
+                  id="subjek"
+                  name="subjek"
                   type="text"
-                  value={form.nama}
+                  value={form.subjek}
                   onChange={handleChange}
-                  placeholder="Nama Anda"
-                  className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:ring-2 focus:outline-none ${
-                    fieldErrors.nama
+                  placeholder="Perihal pesan Anda"
+                  className={`mt-2 w-full rounded-xl border px-4 py-3 text-base focus:ring-2 focus:outline-none ${
+                    fieldErrors.subjek
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                       : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
                   }`}
                 />
-                {fieldErrors.nama && (
-                  <p className="mt-1 text-xs font-medium text-red-600">
-                    {firstError(fieldErrors.nama)}
+                {fieldErrors.subjek && (
+                  <p className="mt-1.5 text-sm font-medium text-red-600">
+                    {firstError(fieldErrors.subjek)}
                   </p>
                 )}
               </div>
 
               <div>
                 <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-slate-700"
+                  htmlFor="pesan"
+                  className="block text-sm font-bold text-slate-700"
                 >
-                  Alamat Email
+                  Pesan
                 </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={form.email}
+                <textarea
+                  id="pesan"
+                  name="pesan"
+                  rows={5}
+                  value={form.pesan}
                   onChange={handleChange}
-                  placeholder="nama@email.com"
-                  className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:ring-2 focus:outline-none ${
-                    fieldErrors.email
+                  placeholder="Tulis pertanyaan atau pesan Anda (minimal 20 karakter)..."
+                  className={`mt-2 w-full rounded-xl border px-4 py-3 text-base focus:ring-2 focus:outline-none ${
+                    fieldErrors.pesan
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
                       : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
                   }`}
                 />
-                {fieldErrors.email && (
-                  <p className="mt-1 text-xs font-medium text-red-600">
-                    {firstError(fieldErrors.email)}
+                {fieldErrors.pesan && (
+                  <p className="mt-1.5 text-sm font-medium text-red-600">
+                    {firstError(fieldErrors.pesan)}
                   </p>
                 )}
               </div>
-            </div>
 
-            <div>
-              <label
-                htmlFor="subjek"
-                className="block text-sm font-semibold text-slate-700"
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark disabled:opacity-60"
               >
-                Subjek
-              </label>
-              <input
-                id="subjek"
-                name="subjek"
-                type="text"
-                value={form.subjek}
-                onChange={handleChange}
-                placeholder="Perihal pesan Anda"
-                className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:ring-2 focus:outline-none ${
-                  fieldErrors.subjek
-                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                    : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
-                }`}
-              />
-              {fieldErrors.subjek && (
-                <p className="mt-1 text-xs font-medium text-red-600">
-                  {firstError(fieldErrors.subjek)}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="pesan"
-                className="block text-sm font-semibold text-slate-700"
-              >
-                Pesan
-              </label>
-              <textarea
-                id="pesan"
-                name="pesan"
-                rows={5}
-                value={form.pesan}
-                onChange={handleChange}
-                placeholder="Tulis pertanyaan atau pesan Anda (minimal 20 karakter)..."
-                className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:ring-2 focus:outline-none ${
-                  fieldErrors.pesan
-                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                    : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/20"
-                }`}
-              />
-              {fieldErrors.pesan && (
-                <p className="mt-1 text-xs font-medium text-red-600">
-                  {firstError(fieldErrors.pesan)}
-                </p>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-900 disabled:opacity-60"
-            >
-              <Send className="h-4 w-4" />
-              {submitting ? "Mengirim..." : "Kirim Pesan"}
-            </button>
-          </form>
+                <Send className="h-5 w-5" />
+                {submitting ? "Mengirim..." : "Kirim Pesan"}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>

@@ -33,14 +33,20 @@ SEED_ASSETS_DIR = Path(__file__).resolve().parents[2] / "seed_assets"
 
 
 def load_or_create_image(filename: str, bg_color: tuple[int, int, int], label: str) -> ContentFile:
-    """Ambil gambar asli dari seed_assets jika ada; jika belum, buat gambar PNG sederhana."""
-    asset_path = SEED_ASSETS_DIR / filename
-    if asset_path.exists():
-        return ContentFile(asset_path.read_bytes(), name=filename)
+    """Ambil gambar asli dari seed_assets (mendukung .jpg/.jpeg/.png/.webp); jika belum ada, buat PNG sederhana."""
+    stem = Path(filename).stem
+    for candidate in (
+        SEED_ASSETS_DIR / filename,
+        SEED_ASSETS_DIR / f"{stem}.jpg",
+        SEED_ASSETS_DIR / f"{stem}.jpeg",
+        SEED_ASSETS_DIR / f"{stem}.png",
+        SEED_ASSETS_DIR / f"{stem}.webp",
+    ):
+        if candidate.exists():
+            return ContentFile(candidate.read_bytes(), name=candidate.name)
 
     img = Image.new("RGB", (1200, 675), color=bg_color)
     draw = ImageDraw.Draw(img)
-    # Aksen garis geometris sederhana
     accent = (min(bg_color[0] + 25, 255), min(bg_color[1] + 25, 255), min(bg_color[2] + 25, 255))
     draw.rectangle([0, 560, 1200, 675], fill=accent)
     draw.text((60, 595), f"SMP Muhammadiyah Al-Kautsar PK — {label}", fill=(255, 255, 255))
@@ -85,38 +91,72 @@ class Command(BaseCommand):
             return
 
         profil = Profil(
-            nama="SMP Muhammadiyah Al-Kautsar Program Khusus",
+            nama="SMP Muhammadiyah Al-Kautsar PK",
             nama_singkat="SMP Muh Al-Kautsar PK",
             jenis=Profil.JenisOrganisasi.AUM_PENDIDIKAN,
-            organisasi_induk="PCM Kartasura / PDM Sukoharjo (verifikasi saat wawancara)",
-            tagline="Unggul dalam Prestasi, Mulia dalam Akhlak",
+            organisasi_induk="PCM Kartasura",
+            tagline="Digital School",
             tentang=(
-                "SMP Muhammadiyah Al-Kautsar Program Khusus merupakan Amal Usaha Muhammadiyah "
-                "di bidang pendidikan menengah pertama. Deskripsi lengkap akan diperbarui "
-                "berdasarkan data riil hasil wawancara resmi dengan pihak sekolah."
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura merupakan lembaga pendidikan yang "
+                "berkomitmen untuk mengembangkan potensi peserta didik secara holistik melalui "
+                "perpaduan keunggulan akademik, nilai-nilai keislaman, dan pembentukan karakter. "
+                "Dengan mengedepankan pendidikan yang berkualitas, sekolah berupaya mencetak "
+                "generasi yang berprestasi, berakhlak mulia, kreatif, serta mampu menghadapi "
+                "berbagai tantangan zaman.\n\n"
+                "Kami percaya bahwa pendidikan merupakan investasi penting dalam membangun masa "
+                "depan bangsa. Oleh karena itu, SMP Muhammadiyah Al-Kautsar PK Kartasura "
+                "senantiasa mendorong terciptanya sinergi antara sekolah, orang tua, dan "
+                "masyarakat dalam mendukung proses pendidikan serta membentuk generasi yang "
+                "unggul, berkarakter Islami, dan memiliki masa depan yang gemilang.\n\n"
+                "Tujuan Sekolah:\n"
+                "- Tercapainya keyakinan serta pengamalan rukun Islam dan rukun iman\n"
+                "- Tercapainya pemahaman dan pengamalan ibadah sesuai HPT\n"
+                "- Terbentuknya karakter STAF (Sidiq, Tabligh, Amanah, Fatonah)\n"
+                "- Terwujudnya budaya 5S (Senyum, Salam, Sapa, Sopan, Santun)\n"
+                "- Tercapainya prestasi akademis dan non-akademis tingkat kabupaten/kota, provinsi, hingga nasional\n"
+                "- Tercapainya lulusan yang menguasai dasar ilmu pengetahuan untuk melanjutkan sekolah yang lebih tinggi\n"
+                "- Terbentuknya kemampuan berpikir kritis dan softskill (komunikasi dan kecerdasan sosial)\n"
+                "- Tercapainya kemampuan menguasai komputer dasar dan multimedia"
             ),
-            sejarah="Belum tersedia — akan dilengkapi berdasarkan data resmi hasil wawancara sekolah.",
-            visi="Belum tersedia — akan dilengkapi berdasarkan dokumen visi resmi sekolah.",
+            sejarah=(
+                "SMP Muhammadiyah Al-Kautsar Program Khusus Kartasura merupakan lembaga "
+                "pendidikan Islam di bawah naungan Pimpinan Cabang Muhammadiyah Kartasura. "
+                "Sekolah ini berawal dari keinginan untuk menyediakan pendidikan jenjang "
+                "menengah pertama sebagai kelanjutan bagi lulusan SDIT Muhammadiyah Al-Kautsar. "
+                "Didirikan pada 10 November 2009, sekolah ini terus berkembang dengan dukungan "
+                "pengelola, tenaga pendidik, orang tua, dan masyarakat.\n\n"
+                "Meskipun mengawali perjalanan dengan berbagai keterbatasan, SMP Muhammadiyah "
+                "Al-Kautsar PK terus berkomitmen untuk memberikan pendidikan berkualitas dan "
+                "membentuk generasi yang berprestasi serta berkarakter Islami.\n\n"
+                "Perjalanan Sekolah:\n"
+                "1. 10 November 2009 — Awal pembangunan SMP Muhammadiyah Al-Kautsar Program Khusus.\n"
+                "2. 22 Juli 2010 — Memperoleh izin operasional dari Dinas Pendidikan Kabupaten Sukoharjo.\n"
+                "3. Tahun Pelajaran 2010/2011 — Mulai menerima peserta didik baru dengan jumlah awal sebanyak 12 siswa.\n"
+                "4. Tahun Ketiga — Jumlah peserta didik terus bertambah, menjadi 21 siswa kelas VII dan 12 siswa kelas IX."
+            ),
+            visi="Mewujudkan Generasi Islami Berprestasi dan Berkemajuan.",
             misi=(
-                "Belum tersedia — poin misi resmi sekolah akan dilengkapi setelah wawancara.\n"
-                "Menyelenggarakan pendidikan Islam berkemajuan sesuai pedoman Muhammadiyah."
+                "Menanamkan akidah Islam yang benar\n"
+                "Mengoptimalkan pemahaman dan pengamalan dalam beribadah\n"
+                "Membentuk pribadi yang berakhlak mulia\n"
+                "Meningkatkan potensi akademis\n"
+                "Meningkatkan potensi non-akademis\n"
+                "Meningkatkan kemampuan teknologi informasi"
             ),
-            alamat="Kartasura, Sukoharjo, Jawa Tengah (alamat lengkap dilengkapi setelah wawancara)",
-            telepon="Belum tersedia",
-            email="belum-tersedia@example.com",
-            jam_layanan="Senin–Jumat, 07.00–15.00 WIB (konfirmasi saat wawancara)",
-            angka_1_label="Siswa Aktif",
-            angka_1_nilai="Belum tersedia",
-            angka_2_label="Guru & Tendik",
-            angka_2_nilai="Belum tersedia",
-            angka_3_label="Program Unggulan",
-            angka_3_nilai="Belum tersedia",
+            alamat="Jl. Cendana II RT 02A / RW III, Gumpang, Kartasura, Kab. Sukoharjo, Jawa Tengah 57169",
+            telepon="0858-6649-9328 (WhatsApp Resmi)",
+            email="smpmuh.alkautsar@yahoo.com",
+            jam_layanan="Senin–Kamis: 06.50–15.30 | Jumat: 06.50–14.00 | Sabtu: 06.50–11.00",
+            video_profil_url="https://youtu.be/5vcVvIlxxvw",
+            angka_1_label="Tahun Berdiri",
+            angka_1_nilai="2009",
+            angka_2_label="Siswa Aktif",
+            angka_2_nilai="345",
+            angka_3_label="Akreditasi",
+            angka_3_nilai="A",
         )
-        profil.gambar_utama.save(
-            "hero-sekolah.png",
-            load_or_create_image("hero-sekolah.png", (15, 76, 58), "Beranda"),
-            save=False,
-        )
+        hero_img = load_or_create_image("hero-sekolah.png", (15, 76, 58), "Beranda")
+        profil.gambar_utama.save(hero_img.name, hero_img, save=False)
         profil.save()
         self.stdout.write("  + Profil dibuat.")
 
@@ -171,32 +211,42 @@ class Command(BaseCommand):
 
         data_layanan = [
             {
-                "nama": "Program Khusus (PK)",
-                "ringkasan": "Program unggulan penguatan akademik, karakter Islami, dan kemandirian siswa.",
-                "deskripsi": "Rincian lengkap Program Khusus akan diisi berdasarkan data resmi wawancara sekolah.",
+                "nama": "Kelas Tahfidz",
+                "ringkasan": "Kelas Tahfidz untuk mencetak generasi Qur’ani yang berakhlak mulia, cerdas, dan berprestasi.",
+                "deskripsi": (
+                    "Kelas Tahfidz untuk mencetak generasi Qur’ani yang berakhlak mulia, cerdas, dan berprestasi.\n\n"
+                    "Program tahfidz SMP Muhammadiyah Al-Kautsar PK memiliki target hafalan minimal 6 juz selama 3 tahun, "
+                    "didukung pembiasaan ibadah sesuai Himpunan Putusan Tarjih (HPT), pembentukan karakter STAF "
+                    "(Sidiq, Tabligh, Amanah, Fatonah), serta pembiasaan budaya 5S (Senyum, Salam, Sapa, Sopan, Santun)."
+                ),
                 "urutan": 1,
-                "gambar": "layanan-pk.png",
-            },
-            {
-                "nama": "Pembinaan Tahfidz & Al-Islam Kemuhammadiyahan",
-                "ringkasan": "Pembiasaan ibadah, tahsin-tahfidz Al-Qur'an, dan pendidikan karakter Muhammadiyah.",
-                "deskripsi": "Rincian target hafalan dan kegiatan ISMUBA akan diisi berdasarkan data resmi sekolah.",
-                "urutan": 2,
                 "gambar": "layanan-tahfidz.png",
             },
             {
-                "nama": "Ekstrakurikuler & Pengembangan Bakat",
-                "ringkasan": "Wadah pengembangan minat bakat termasuk Hizbul Wathan, Tapak Suci, dan klub prestasi.",
-                "deskripsi": "Daftar lengkap ekstrakurikuler aktif akan diisi berdasarkan data resmi sekolah.",
-                "urutan": 3,
-                "gambar": "layanan-ekskul.png",
+                "nama": "Kelas ICT",
+                "ringkasan": "Kelas ICT merupakan program unggulan yang dirancang untuk membekali siswa dengan kemampuan teknologi informasi dan komunikasi sesuai perkembangan era digital.",
+                "deskripsi": (
+                    "Kelas ICT merupakan program unggulan yang dirancang untuk membekali siswa dengan kemampuan "
+                    "teknologi informasi dan komunikasi sesuai perkembangan era digital.\n\n"
+                    "Pembelajaran ICT dilaksanakan berbasis praktik dan proyek, mencakup penguasaan komputer dasar "
+                    "serta multimedia, didukung smart classroom, ruang kelas multimedia, dan akses Wi-Fi sekolah."
+                ),
+                "urutan": 2,
+                "gambar": "layanan-ict.png",
             },
             {
-                "nama": "Layanan Informasi Penerimaan Murid Baru",
-                "ringkasan": "Informasi alur pendaftaran, syarat, dan jadwal penerimaan peserta didik baru.",
-                "deskripsi": "Informasi resmi SPMB/PPDB akan dilengkapi berdasarkan brosur/wawancara sekolah.",
-                "urutan": 4,
-                "gambar": "layanan-spmb.png",
+                "nama": "Ekstrakurikuler",
+                "ringkasan": "Wadah pengembangan minat, bakat, dan potensi non-akademis siswa melalui 15 pilihan ekstrakurikuler olahraga, seni, keterampilan, dan bahasa.",
+                "deskripsi": (
+                    "SMP Muhammadiyah Al-Kautsar PK menyediakan beragam ekstrakurikuler untuk mengasah potensi "
+                    "non-akademis, kreativitas, serta softskill komunikasi dan kecerdasan sosial peserta didik.\n\n"
+                    "Daftar Ekstrakurikuler:\n"
+                    "• Olahraga & Ketangkasan: Futsal, Badminton, Voli, Renang, Basket, Panahan, Airsoft Gun\n"
+                    "• Seni & Kreativitas: Desain Grafis, Gambar & Lukis, Crafting, Tari, Musik\n"
+                    "• Keterampilan, Kemanusiaan & Bahasa: Cooking, PMR, Bahasa Jerman"
+                ),
+                "urutan": 3,
+                "gambar": "layanan-ekskul.png",
             },
         ]
 
@@ -207,11 +257,8 @@ class Command(BaseCommand):
                 deskripsi=item["deskripsi"],
                 urutan=item["urutan"],
             )
-            layanan.gambar.save(
-                item["gambar"],
-                load_or_create_image(item["gambar"], (20, 83, 110), item["nama"]),
-                save=False,
-            )
+            layanan_img = load_or_create_image(item["gambar"], (0, 125, 80), item["nama"])
+            layanan.gambar.save(layanan_img.name, layanan_img, save=False)
             layanan.save()
         self.stdout.write(f"  + {len(data_layanan)} Layanan/Program dibuat.")
 

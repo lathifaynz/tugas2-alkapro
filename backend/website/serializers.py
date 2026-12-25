@@ -38,6 +38,7 @@ class ProfilSerializer(serializers.ModelSerializer):
             "telepon",
             "email",
             "jam_layanan",
+            "video_profil_url",
             "gambar_utama",
             "angka_1_label",
             "angka_1_nilai",

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { getLayananList } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
+import PageHeader from "../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
 export default function LayananListPage() {
@@ -12,7 +13,7 @@ export default function LayananListPage() {
 
   usePageMeta(
     "Layanan & Program",
-    "Daftar layanan dan program unggulan SMP Muhammadiyah Al-Kautsar Program Khusus."
+    "Daftar layanan dan program unggulan SMP Muhammadiyah Al-Kautsar PK."
   );
 
   const loadData = useCallback(async () => {
@@ -33,62 +34,60 @@ export default function LayananListPage() {
   }, [loadData]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-          Layanan &amp; Program
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Program Unggulan &amp; Layanan Sekolah
-        </h1>
-        <p className="mt-3 text-base text-slate-600">
-          Berbagai program akademik, pembinaan karakter Islami, serta layanan pendidikan
-          yang tersedia di sekolah.
-        </p>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Layanan & Program"
+        title="Program Unggulan & Layanan Sekolah"
+        description="Berbagai program akademik, pembinaan karakter Islami, pengembangan teknologi, serta layanan pendidikan."
+      />
 
-      {loading && <LoadingState label="Memuat daftar layanan..." />}
-      {!loading && error && <ErrorState message={error} onRetry={loadData} />}
-      {!loading && !error && layanan.length === 0 && (
-        <div className="mt-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        {loading && <LoadingState label="Memuat daftar layanan..." />}
+        {!loading && error && <ErrorState message={error} onRetry={loadData} />}
+        {!loading && !error && layanan.length === 0 && (
           <EmptyState title="Belum ada layanan atau program yang tersedia." />
-        </div>
-      )}
+        )}
 
-      {!loading && !error && layanan.length > 0 && (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {layanan.map((item) => (
-            <Link
-              key={item.id}
-              to={`/layanan/${item.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              {item.gambar ? (
-                <img
-                  src={item.gambar}
-                  alt={item.nama}
-                  className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
-                />
-              ) : (
-                <div className="flex h-48 items-center justify-center bg-emerald-50 text-emerald-700">
-                  <BookOpen className="h-10 w-10" />
+        {!loading && !error && layanan.length > 0 && (
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {layanan.map((item, idx) => (
+              <Link
+                key={item.id}
+                to={`/layanan/${item.slug}`}
+                className="card-elevated card-elevated-hover group flex flex-col overflow-hidden rounded-3xl"
+              >
+                <div className="relative h-56 overflow-hidden bg-emerald-950">
+                  {item.gambar ? (
+                    <img
+                      src={item.gambar}
+                      alt={item.nama}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-800 to-teal-700 text-white">
+                      <BookOpen className="h-12 w-12" />
+                    </div>
+                  )}
+                  <span className="absolute top-4 left-4 rounded-xl bg-white/95 px-3 py-1 text-xs font-extrabold text-emerald-900 shadow-sm">
+                    Program 0{idx + 1}
+                  </span>
                 </div>
-              )}
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="text-lg font-bold text-slate-900 group-hover:text-emerald-800">
-                  {item.nama}
-                </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                  {item.ringkasan}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
-                  Lihat detail <ArrowRight className="h-4 w-4" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="text-xl font-bold leading-snug text-slate-900 group-hover:text-emerald-800">
+                    {item.nama}
+                  </h2>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-slate-600">
+                    {item.ringkasan}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
+                    Lihat detail <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

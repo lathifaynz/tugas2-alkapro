@@ -11,6 +11,7 @@ import {
 import { getBeritaList } from "../lib/api";
 import { formatTanggal } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
+import PageHeader from "../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
 const PAGE_SIZE = 6;
@@ -30,7 +31,7 @@ export default function BeritaListPage() {
 
   usePageMeta(
     query ? `Berita: "${query}"` : "Berita",
-    "Daftar berita dan kegiatan terbaru SMP Muhammadiyah Al-Kautsar Program Khusus."
+    "Daftar berita dan kegiatan terbaru SMP Muhammadiyah Al-Kautsar PK."
   );
 
   useEffect(() => {
@@ -77,38 +78,30 @@ export default function BeritaListPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-            Kabar Sekolah
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Berita &amp; Kegiatan
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Menampilkan {totalCount} berita terbit
-            {query ? ` untuk kata kunci "${query}"` : ""}.
-          </p>
-        </div>
-
-        {/* Form Pencarian */}
-        <form onSubmit={handleSearchSubmit} className="flex w-full max-w-md gap-2">
+    <div>
+      <PageHeader
+        eyebrow="Kabar Sekolah"
+        title="Berita & Kegiatan"
+        description={`Menampilkan ${totalCount} berita terbit${
+          query ? ` untuk kata kunci "${query}"` : ""
+        }.`}
+      >
+        <form onSubmit={handleSearchSubmit} className="flex w-full gap-2 md:w-96">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Cari judul atau isi berita..."
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-9 pl-10 text-sm text-slate-800 shadow-2xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+              className="w-full rounded-full border border-slate-200 bg-white py-3 pr-10 pl-11 text-base text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
             />
             {inputValue && (
               <button
                 type="button"
                 onClick={handleResetSearch}
                 aria-label="Hapus pencarian"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -116,18 +109,18 @@ export default function BeritaListPage() {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-900"
+            className="rounded-full bg-brand px-6 py-3 text-base font-extrabold text-white shadow-md shadow-brand/25 transition hover:bg-brand-dark"
           >
             Cari
           </button>
         </form>
-      </div>
+      </PageHeader>
 
-      {loading && <LoadingState label="Memuat daftar berita..." />}
-      {!loading && error && <ErrorState message={error} onRetry={loadData} />}
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        {loading && <LoadingState label="Memuat daftar berita..." />}
+        {!loading && error && <ErrorState message={error} onRetry={loadData} />}
 
-      {!loading && !error && berita.length === 0 && (
-        <div className="mt-8">
+        {!loading && !error && berita.length === 0 && (
           <EmptyState
             title="Berita tidak ditemukan"
             description={
@@ -136,95 +129,97 @@ export default function BeritaListPage() {
                 : "Belum ada berita yang diterbitkan."
             }
           />
-        </div>
-      )}
+        )}
 
-      {!loading && !error && berita.length > 0 && (
-        <>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {berita.map((item) => (
-              <article
-                key={item.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <Link to={`/berita/${item.slug}`} className="block overflow-hidden">
-                  {item.gambar_sampul ? (
-                    <img
-                      src={item.gambar_sampul}
-                      alt={item.judul}
-                      className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-48 items-center justify-center bg-emerald-50 text-emerald-700">
-                      <Newspaper className="h-10 w-10" />
-                    </div>
-                  )}
-                </Link>
-                <div className="flex flex-1 flex-col p-5">
-                  <time className="text-xs font-semibold text-emerald-700">
-                    {formatTanggal(item.tanggal_terbit)}
-                  </time>
-                  <h2 className="mt-1.5 text-lg font-bold leading-snug text-slate-900 group-hover:text-emerald-800">
-                    <Link to={`/berita/${item.slug}`}>{item.judul}</Link>
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">
-                    {item.ringkasan}
-                  </p>
+        {!loading && !error && berita.length > 0 && (
+          <>
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {berita.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-elevated card-elevated-hover group flex flex-col overflow-hidden rounded-3xl"
+                >
                   <Link
                     to={`/berita/${item.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-emerald-800"
+                    className="relative block h-52 overflow-hidden bg-slate-100"
                   >
-                    Baca selengkapnya <ArrowRight className="h-4 w-4" />
+                    {item.gambar_sampul ? (
+                      <img
+                        src={item.gambar_sampul}
+                        alt={item.judul}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-emerald-50 text-emerald-700">
+                        <Newspaper className="h-12 w-12" />
+                      </div>
+                    )}
+                    <time className="absolute bottom-3 left-3 rounded-full bg-brand px-3.5 py-1 text-xs font-bold text-white shadow-sm">
+                      {formatTanggal(item.tanggal_terbit)}
+                    </time>
                   </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Navigasi Halaman */}
-          {totalPages > 1 && (
-            <nav
-              aria-label="Navigasi halaman berita"
-              className="mt-10 flex flex-wrap items-center justify-center gap-2"
-            >
-              <button
-                type="button"
-                disabled={!hasPrev || page <= 1}
-                onClick={() => updateParams(page - 1, query)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                Sebelumnya
-              </button>
-
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => updateParams(p, query)}
-                  className={`h-10 w-10 rounded-xl text-sm font-bold transition ${
-                    p === page
-                      ? "bg-emerald-800 text-white"
-                      : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {p}
-                </button>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h2 className="text-xl font-bold leading-snug text-slate-900 group-hover:text-emerald-800">
+                      <Link to={`/berita/${item.slug}`}>{item.judul}</Link>
+                    </h2>
+                    <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-slate-600 line-clamp-3">
+                      {item.ringkasan}
+                    </p>
+                    <Link
+                      to={`/berita/${item.slug}`}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700"
+                    >
+                      Baca selengkapnya <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
               ))}
+            </div>
 
-              <button
-                type="button"
-                disabled={!hasNext || page >= totalPages}
-                onClick={() => updateParams(page + 1, query)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            {totalPages > 1 && (
+              <nav
+                aria-label="Navigasi halaman berita"
+                className="mt-12 flex flex-wrap items-center justify-center gap-2.5"
               >
-                Berikutnya
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </nav>
-          )}
-        </>
-      )}
+                <button
+                  type="button"
+                  disabled={!hasPrev || page <= 1}
+                  onClick={() => updateParams(page - 1, query)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  Sebelumnya
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => updateParams(p, query)}
+                    className={`h-11 w-11 rounded-xl text-sm font-extrabold transition ${
+                      p === page
+                        ? "bg-brand text-white shadow-md shadow-brand/25"
+                        : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {p}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  disabled={!hasNext || page >= totalPages}
+                  onClick={() => updateParams(page + 1, query)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Berikutnya
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </nav>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

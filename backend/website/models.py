@@ -51,6 +51,7 @@ class Profil(models.Model):
     telepon = models.CharField(max_length=50, blank=True)
     email = models.EmailField(blank=True)
     jam_layanan = models.CharField(max_length=200, blank=True)
+    video_profil_url = models.URLField(blank=True, help_text="Tautan YouTube video profil sekolah (opsional).")
     gambar_utama = models.ImageField(upload_to="profil/", blank=True, null=True)
 
     # Tiga angka penting (label + nilai)

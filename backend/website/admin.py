@@ -20,7 +20,7 @@ class ProfilAdmin(admin.ModelAdmin):
     list_display = ("nama", "nama_singkat", "jenis", "organisasi_induk", "email", "telepon")
     fieldsets = (
         ("Identitas", {"fields": ("nama", "nama_singkat", "jenis", "organisasi_induk", "tagline", "gambar_utama")}),
-        ("Profil & Sejarah", {"fields": ("tentang", "sejarah", "visi", "misi")}),
+        ("Profil & Sejarah", {"fields": ("tentang", "video_profil_url", "sejarah", "visi", "misi")}),
         (
             "Tiga Angka Penting",
             {
