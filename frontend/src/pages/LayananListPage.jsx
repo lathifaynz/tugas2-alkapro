@@ -12,8 +12,8 @@ export default function LayananListPage() {
   const [error, setError] = useState(null);
 
   usePageMeta(
-    "Layanan & Program",
-    "Daftar layanan dan program unggulan SMP Muhammadiyah Al-Kautsar PK."
+    "Program",
+    "Daftar program unggulan dan ekstrakurikuler SMP Muhammadiyah Al-Kautsar PK."
   );
 
   const loadData = useCallback(async () => {
@@ -36,9 +36,9 @@ export default function LayananListPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Layanan & Program"
-        title="Program Unggulan & Layanan Sekolah"
-        description="Berbagai program akademik, pembinaan karakter Islami, pengembangan teknologi, serta layanan pendidikan."
+        eyebrow="Program Sekolah"
+        title="Program"
+        description="Program unggulan akademik, pembinaan tahfidz, pembelajaran ICT, serta pengembangan bakat melalui ekstrakurikuler."
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -56,7 +56,7 @@ export default function LayananListPage() {
                 to={`/layanan/${item.slug}`}
                 className="card-elevated card-elevated-hover group flex flex-col overflow-hidden rounded-3xl"
               >
-                <div className="relative h-56 overflow-hidden bg-emerald-950">
+                <div className="relative h-56 overflow-hidden bg-slate-100">
                   {item.gambar ? (
                     <img
                       src={item.gambar}
@@ -64,23 +64,23 @@ export default function LayananListPage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-800 to-teal-700 text-white">
+                    <div className="flex h-full items-center justify-center bg-brand-soft text-brand">
                       <BookOpen className="h-12 w-12" />
                     </div>
                   )}
-                  <span className="absolute top-4 left-4 rounded-xl bg-white/95 px-3 py-1 text-xs font-extrabold text-emerald-900 shadow-sm">
+                  <span className="absolute top-4 left-4 rounded-full bg-brand px-3.5 py-1 text-xs font-extrabold text-white shadow-sm">
                     Program 0{idx + 1}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-xl font-bold leading-snug text-slate-900 group-hover:text-emerald-800">
+                  <h2 className="text-xl font-bold leading-snug text-slate-950 group-hover:text-brand">
                     {item.nama}
                   </h2>
                   <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-slate-600">
                     {item.ringkasan}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
-                    Lihat detail <ArrowRight className="h-4 w-4" />
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand">
+                    Pelajari Program <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
               </Link>

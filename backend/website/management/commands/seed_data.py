@@ -278,25 +278,69 @@ class Command(BaseCommand):
 
         data_layanan = [
             {
-                "nama": "Kelas Tahfidz",
-                "ringkasan": "Kelas Tahfidz untuk mencetak generasi Qur’ani yang berakhlak mulia, cerdas, dan berprestasi.",
+                "nama": "Program Khusus Kelas Tahfidz",
+                "ringkasan": "Mencetak generasi Qur'ani yang cerdas, berprestasi, dan berakhlak mulia melalui pembelajaran Al-Qur'an yang terarah dan intensif.",
                 "deskripsi": (
-                    "Kelas Tahfidz untuk mencetak generasi Qur’ani yang berakhlak mulia, cerdas, dan berprestasi.\n\n"
-                    "Program tahfidz SMP Muhammadiyah Al-Kautsar PK memiliki target hafalan minimal 6 juz selama 3 tahun, "
-                    "didukung pembiasaan ibadah sesuai Himpunan Putusan Tarjih (HPT), pembentukan karakter STAF "
-                    "(Sidiq, Tabligh, Amanah, Fatonah), serta pembiasaan budaya 5S (Senyum, Salam, Sapa, Sopan, Santun)."
+                    "## Tentang Program Tahfidz\n"
+                    "SMP Muhammadiyah Al-Kautsar PK Kartasura menghadirkan Program Khusus Kelas Tahfidz sebagai upaya "
+                    "membentuk generasi Qur'ani yang unggul dalam ilmu dan kokoh dalam iman.\n\n"
+                    "Melalui bimbingan intensif dari ustadz dan ustadzah berpengalaman, siswa dibimbing untuk menghafal "
+                    "Al-Qur'an, memperbaiki bacaan, serta memahami dan mengamalkan nilai-nilai Al-Qur'an dalam kehidupan "
+                    "sehari-hari. Pembelajaran dilaksanakan secara terstruktur dan tetap memperhatikan keseimbangan antara "
+                    "pencapaian hafalan dan akademik.\n\n"
+                    "## Keunggulan Program Tahfidz\n"
+                    "- Target Hafalan Terukur :: Target hafalan Al-Qur'an minimal 6 juz selama 3 tahun.\n"
+                    "- Pembimbing Profesional :: Dibimbing ustadz dan ustadzah bersanad serta berpengalaman.\n"
+                    "- Pembinaan Akhlak Islami :: Menanamkan nilai Al-Qur'an melalui pembiasaan ibadah dan adab sehari-hari.\n"
+                    "- Evaluasi Berkala :: Memantau perkembangan hafalan melalui ujian dan muroja'ah rutin.\n\n"
+                    "## Metode Pembelajaran Tahfidz\n"
+                    "Pembelajaran Tahfidz dilaksanakan melalui beberapa metode untuk membantu siswa menjaga kualitas bacaan dan hafalan Al-Qur'an.\n"
+                    "01. Talaqqi :: Siswa membaca dan menghafal Al-Qur'an dengan bimbingan langsung dari guru.\n"
+                    "02. Muroja'ah :: Mengulang hafalan yang telah dipelajari agar tetap terjaga dan semakin kuat.\n"
+                    "03. Tasmi' :: Menyetorkan hafalan Al-Qur'an secara penuh di hadapan guru atau teman.\n"
+                    "04. Tahsin :: Memperbaiki kualitas bacaan Al-Qur'an sesuai kaidah tajwid dan makhraj huruf.\n"
+                    "05. Setoran Hafalan Baru :: Menyetorkan hafalan baru secara rutin sesuai target dan kemampuan siswa.\n\n"
+                    "## Program Spesial Kelas Tahfidz\n"
+                    "Kelas Khusus Tahfidz tidak hanya berfokus pada hafalan, tetapi juga memberikan pembinaan tambahan untuk meningkatkan kualitas bacaan, pemahaman, dan pengamalan Al-Qur'an.\n"
+                    "* Muroja'ah Harian\n"
+                    "* Tasmi' Al-Qur'an\n"
+                    "* Tahsin Al-Qur'an\n"
+                    "* Setoran Hafalan Baru\n\n"
+                    "## Penutup\n"
+                    "Bersama Membentuk Generasi Qur'ani :: Wujudkan generasi yang cinta Al-Qur'an, berakhlak mulia, dan berprestasi bersama SMP Muhammadiyah Al-Kautsar PK Kartasura."
                 ),
                 "urutan": 1,
                 "gambar": "layanan-tahfidz.png",
             },
             {
-                "nama": "Kelas ICT",
-                "ringkasan": "Kelas ICT merupakan program unggulan yang dirancang untuk membekali siswa dengan kemampuan teknologi informasi dan komunikasi sesuai perkembangan era digital.",
+                "nama": "Program Khusus Kelas ICT",
+                "ringkasan": "Membekali generasi muda dengan keterampilan teknologi informasi dan komunikasi, kreativitas, serta nilai-nilai Islami untuk menghadapi era digital.",
                 "deskripsi": (
-                    "Kelas ICT merupakan program unggulan yang dirancang untuk membekali siswa dengan kemampuan "
-                    "teknologi informasi dan komunikasi sesuai perkembangan era digital.\n\n"
-                    "Pembelajaran ICT dilaksanakan berbasis praktik dan proyek, mencakup penguasaan komputer dasar "
-                    "serta multimedia, didukung smart classroom, ruang kelas multimedia, dan akses Wi-Fi sekolah."
+                    "## Tentang Program ICT\n"
+                    "SMP Muhammadiyah Al-Kautsar PK Kartasura menghadirkan Program Khusus Kelas ICT sebagai program "
+                    "unggulan untuk membekali siswa dengan kemampuan teknologi informasi dan komunikasi sesuai perkembangan zaman.\n\n"
+                    "Melalui pembelajaran yang mengintegrasikan nilai-nilai keislaman dan teknologi digital, siswa tidak hanya "
+                    "mendapatkan pengetahuan akademik dan pembiasaan Tahfidz Al-Qur'an, tetapi juga mengembangkan keterampilan "
+                    "komputer, desain, dan literasi digital. Pembelajaran didukung oleh guru profesional serta fasilitas ICT "
+                    "untuk menciptakan pengalaman belajar yang kreatif dan inovatif.\n\n"
+                    "## Keunggulan Program ICT\n"
+                    "- Berbasis Al-Qur'an :: Pembelajaran berlandaskan nilai-nilai Islami dan pembiasaan Tahfidz Al-Qur'an.\n"
+                    "- Digital Skills :: Membekali siswa dengan keterampilan komputer dan literasi teknologi.\n"
+                    "- Guru Profesional :: Didukung pendidik yang kompeten di bidang keislaman dan teknologi.\n"
+                    "- Pembelajaran Inovatif :: Pembelajaran kreatif, kolaboratif, dan berbasis proyek.\n\n"
+                    "## Materi Pembelajaran ICT\n"
+                    "Siswa mendapatkan berbagai materi pembelajaran untuk mengembangkan keterampilan digital, kreativitas, dan kemampuan menggunakan teknologi.\n"
+                    "01. Microsoft Office & Google Workspace :: Mengenal dan menggunakan aplikasi pengolah dokumen, presentasi, serta spreadsheet untuk mendukung produktivitas.\n"
+                    "02. Desain Grafis & Multimedia :: Mengembangkan kreativitas melalui desain menggunakan Canva, Photoshop, dan aplikasi multimedia lainnya.\n"
+                    "03. Web Design & UI/UX Dasar :: Mempelajari pembuatan website sederhana serta dasar desain antarmuka dan pengalaman pengguna.\n\n"
+                    "## Program Spesial Kelas ICT\n"
+                    "Program Khusus Kelas ICT dirancang untuk memberikan pengalaman belajar teknologi secara praktis. Siswa didorong untuk tidak hanya memahami materi, tetapi juga menghasilkan karya digital melalui proses pembelajaran.\n"
+                    "* Praktik penggunaan aplikasi perkantoran\n"
+                    "* Pembuatan desain grafis dan multimedia\n"
+                    "* Pembuatan website sederhana\n"
+                    "* Pengenalan desain antarmuka dan pengalaman pengguna\n\n"
+                    "## Penutup\n"
+                    "Membangun Generasi Cerdas di Era Digital :: Mewujudkan generasi yang berkarakter Islami, kreatif, inovatif, dan terampil dalam memanfaatkan teknologi."
                 ),
                 "urutan": 2,
                 "gambar": "layanan-ict.png",
@@ -305,12 +349,27 @@ class Command(BaseCommand):
                 "nama": "Ekstrakurikuler",
                 "ringkasan": "Wadah pengembangan minat, bakat, dan potensi non-akademis siswa melalui 15 pilihan ekstrakurikuler olahraga, seni, keterampilan, dan bahasa.",
                 "deskripsi": (
-                    "SMP Muhammadiyah Al-Kautsar PK menyediakan beragam ekstrakurikuler untuk mengasah potensi "
+                    "## Tentang Ekstrakurikuler\n"
+                    "SMP Muhammadiyah Al-Kautsar PK menyediakan beragam kegiatan ekstrakurikuler untuk mengasah potensi "
                     "non-akademis, kreativitas, serta softskill komunikasi dan kecerdasan sosial peserta didik.\n\n"
-                    "Daftar Ekstrakurikuler:\n"
-                    "• Olahraga & Ketangkasan: Futsal, Badminton, Voli, Renang, Basket, Panahan, Airsoft Gun\n"
-                    "• Seni & Kreativitas: Desain Grafis, Gambar & Lukis, Crafting, Tari, Musik\n"
-                    "• Keterampilan, Kemanusiaan & Bahasa: Cooking, PMR, Bahasa Jerman"
+                    "## Daftar 15 Ekstrakurikuler\n"
+                    "* Futsal\n"
+                    "* Badminton\n"
+                    "* Voli\n"
+                    "* Renang\n"
+                    "* Basket\n"
+                    "* Panahan\n"
+                    "* Airsoft Gun\n"
+                    "* Desain Grafis\n"
+                    "* Gambar & Lukis\n"
+                    "* Crafting\n"
+                    "* Cooking\n"
+                    "* PMR\n"
+                    "* Bahasa Jerman\n"
+                    "* Tari\n"
+                    "* Musik\n\n"
+                    "## Penutup\n"
+                    "Kembangkan Minat dan Bakat Terbaikmu :: Temukan potensi non-akademis dan raih prestasi bersama beragam ekstrakurikuler di SMP Muhammadiyah Al-Kautsar PK Kartasura."
                 ),
                 "urutan": 3,
                 "gambar": "layanan-ekskul.png",

@@ -29,7 +29,7 @@ export function useSite() {
 const NAV_ITEMS = [
   { to: "/", label: "Beranda", end: true },
   { to: "/profil", label: "Profil" },
-  { to: "/layanan", label: "Layanan" },
+  { to: "/layanan", label: "Program" },
   { to: "/berita", label: "Berita" },
   { to: "/agenda", label: "Agenda" },
   { to: "/kontak", label: "Kontak" },
