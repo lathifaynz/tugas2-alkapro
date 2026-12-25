@@ -381,7 +381,7 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="mt-8 grid gap-7 md:grid-cols-3">
-            {layanan.map((item, idx) => (
+            {layanan.map((item) => (
               <Link
                 key={item.id}
                 to={`/layanan/${item.slug}`}
@@ -399,9 +399,6 @@ export default function HomePage() {
                       <BookOpen className="h-14 w-14" />
                     </div>
                   )}
-                  <span className="absolute top-4 left-4 rounded-full bg-brand px-3.5 py-1 text-xs font-extrabold text-white shadow-sm">
-                    Program 0{idx + 1}
-                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-bold leading-snug text-slate-950 group-hover:text-brand">

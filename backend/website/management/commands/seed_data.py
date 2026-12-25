@@ -377,6 +377,52 @@ class Command(BaseCommand):
                 "urutan": 3,
                 "gambar": "layanan-ekskul.png",
             },
+            {
+                "nama": "Tapak Suci Putera Muhammadiyah",
+                "ringkasan": "Mencetak Generasi Tangguh dan Berakhlak melalui ekstrakurikuler seni bela diri pencak silat yang berlandaskan nilai-nilai Islam.",
+                "deskripsi": (
+                    "## Tentang Tapak Suci Putera Muhammadiyah\n"
+                    "Tapak Suci merupakan ekstrakurikuler seni bela diri pencak silat yang berlandaskan nilai-nilai Islam. "
+                    "Melalui kegiatan ini, siswa dilatih mengembangkan keterampilan bela diri, ketangkasan, kedisiplinan, "
+                    "dan kekuatan fisik sekaligus membentuk mental serta akhlak yang mulia. Kegiatan ini juga menjadi sarana "
+                    "untuk melestarikan seni bela diri tradisional Indonesia yang berlandaskan iman dan akhlak.\n\n"
+                    "## Penutup\n"
+                    "Mencetak Generasi Tangguh dan Berakhlak :: Dengan iman dan akhlak saya menjadi kuat, tanpa iman dan akhlak saya menjadi lemah."
+                ),
+                "urutan": 4,
+                "gambar": "ts.webp",
+            },
+            {
+                "nama": "IPM SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "ringkasan": "Bersama IPM, Membangun Pelajar Kreatif dan Berkemajuan sebagai wadah kaderisasi, kepemimpinan, dan dakwah pelajar Muhammadiyah.",
+                "deskripsi": (
+                    "## Tentang Ikatan Pelajar Muhammadiyah (IPM)\n"
+                    "Ikatan Pelajar Muhammadiyah (IPM) merupakan organisasi otonom Muhammadiyah yang menjadi wadah bagi "
+                    "pelajar untuk mengembangkan potensi diri, kepemimpinan, dan kreativitas. Berlandaskan nilai-nilai Islam "
+                    "dan Al-Qur'an serta As-Sunnah, IPM berperan dalam membentuk pelajar yang berakhlak mulia, berwawasan luas, "
+                    "aktif berdakwah, dan mampu memberikan kontribusi positif bagi lingkungan sekolah maupun masyarakat.\n\n"
+                    "## Penutup\n"
+                    "Bersama IPM, Membangun Pelajar Kreatif dan Berkemajuan :: Wadah kaderisasi pelajar Muhammadiyah yang berakhlak mulia dan berkontribusi bagi masyarakat."
+                ),
+                "urutan": 5,
+                "gambar": "ipm.webp",
+            },
+            {
+                "nama": "Hizbul Wathan SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "ringkasan": "Membentuk Generasi Disiplin, Mandiri, dan Berakhlak Mulia melalui organisasi kepanduan Muhammadiyah.",
+                "deskripsi": (
+                    "## Tentang Gerakan Kepanduan Hizbul Wathan (HW)\n"
+                    "Hizbul Wathan (HW) merupakan organisasi kepanduan Muhammadiyah yang menjadi wadah bagi siswa untuk "
+                    "mengembangkan kedisiplinan, kemandirian, tanggung jawab, dan jiwa kepemimpinan. Melalui berbagai kegiatan "
+                    "kepanduan, siswa dibina agar memiliki mental dan fisik yang kuat, berilmu, serta berakhlak mulia sesuai "
+                    "nilai-nilai Islam. Kegiatan ini juga bertujuan membentuk generasi yang siap berkontribusi bagi "
+                    "persyarikatan, umat, dan bangsa.\n\n"
+                    "## Penutup\n"
+                    "Membentuk Generasi Disiplin, Mandiri, dan Berakhlak Mulia :: Siap berkontribusi bagi persyarikatan, umat, dan bangsa bersama Hizbul Wathan."
+                ),
+                "urutan": 6,
+                "gambar": "hw.webp",
+            },
         ]
 
         for item in data_layanan:
