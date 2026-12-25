@@ -147,9 +147,9 @@ class Command(BaseCommand):
                 "Meningkatkan kemampuan teknologi informasi"
             ),
             alamat="Jl. Cendana II RT 02A / RW III, Gumpang, Kartasura, Kab. Sukoharjo, Jawa Tengah 57169",
-            telepon="0858-6649-9328 (WhatsApp Resmi)",
+            telepon="0858-6649-9328",
             email="smpmuh.alkautsar@yahoo.com",
-            jam_layanan="Senin–Kamis: 06.50–15.30 | Jumat: 06.50–14.00 | Sabtu: 06.50–11.00",
+            jam_layanan="Senin–Kamis: 06.50–15.30\nJumat: 06.50–14.00\nSabtu: 06.50–11.00",
             video_profil_url="https://youtu.be/5vcVvIlxxvw",
             angka_1_label="Tahun Berdiri",
             angka_1_nilai="2009",
@@ -747,9 +747,9 @@ class Command(BaseCommand):
             return
 
         data_tautan = [
-            ("Pimpinan Pusat Muhammadiyah", "https://muhammadiyah.or.id/", 1),
-            ("PWM Jawa Tengah", "https://pwmjateng.com/", 2),
-            ("PDM Sukoharjo", "https://sukoharjo.muhammadiyah.or.id/", 3),
+            ("Instagram", "https://www.instagram.com/smpmuh.alkautsarpk/", 1),
+            ("YouTube", "https://www.youtube.com/@ALKAPROTV", 2),
+            ("TikTok", "https://tiktok.com/@smpmuh_alkautsarpk", 3),
         ]
         for nama, url, urutan in data_tautan:
             TautanTerkait.objects.create(nama=nama, url=url, urutan=urutan)

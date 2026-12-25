@@ -1,9 +1,14 @@
 import { useState } from "react";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 import { ApiError, kirimPesan } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSite } from "../components/Layout";
 import PageHeader from "../components/PageHeader";
+
+const GMAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=SMP%20Muhammadiyah%20Al-Kautsar%20PK%20Kartasura&t=&z=16&ie=UTF8&iwloc=&output=embed";
+const GMAPS_LINK_URL =
+  "https://www.google.com/maps/search/?api=1&query=SMP+Muhammadiyah+Al-Kautsar+PK+Kartasura";
 
 const INITIAL_FORM = {
   nama: "",
@@ -109,11 +114,20 @@ export default function KontakPage() {
                     </div>
                     <div>
                       <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
-                        Telepon / WhatsApp Resmi
+                        Hotline Admin
                       </span>
-                      <span className="mt-0.5 block">
-                        {profil?.telepon || "Belum tersedia"}
-                      </span>
+                      {profil?.telepon ? (
+                        <a
+                          href={`https://wa.me/${profil.telepon.replace(/\D/g, "").replace(/^0/, "62")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-0.5 block font-semibold text-white underline-offset-4 hover:underline"
+                        >
+                          {profil.telepon}
+                        </a>
+                      ) : (
+                        <span className="mt-0.5 block">Belum tersedia</span>
+                      )}
                     </div>
                   </li>
                   <li className="flex items-start gap-3.5">
@@ -137,12 +151,39 @@ export default function KontakPage() {
                       <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
                         Jam Layanan
                       </span>
-                      <span className="mt-0.5 block leading-relaxed">
+                      <span className="mt-0.5 block whitespace-pre-line leading-relaxed">
                         {profil?.jam_layanan || "Belum tersedia"}
                       </span>
                     </div>
                   </li>
                 </ul>
+              </div>
+            </div>
+
+            {/* Peta Lokasi Google Maps */}
+            <div className="card-elevated overflow-hidden rounded-3xl p-5">
+              <div className="flex items-center justify-between gap-2 pb-3">
+                <h3 className="text-base font-extrabold text-slate-900">
+                  Lokasi Sekolah
+                </h3>
+                <a
+                  href={GMAPS_LINK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+                >
+                  Buka Google Maps
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-slate-200">
+                <iframe
+                  title="Peta Lokasi SMP Muhammadiyah Al-Kautsar PK Kartasura"
+                  src={GMAPS_EMBED_URL}
+                  className="h-56 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
           </div>

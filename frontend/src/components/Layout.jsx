@@ -43,6 +43,37 @@ const PROGRAM_SUBMENU = [
   { to: "/layanan#ortom", label: "Ortom (Tapak Suci, IPM, HW)" },
 ];
 
+const GMAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=SMP%20Muhammadiyah%20Al-Kautsar%20PK%20Kartasura&t=&z=16&ie=UTF8&iwloc=&output=embed";
+const GMAPS_LINK_URL =
+  "https://www.google.com/maps/search/?api=1&query=SMP+Muhammadiyah+Al-Kautsar+PK+Kartasura";
+
+function SocialIcon({ nama = "", url = "" }) {
+  const key = `${nama} ${url}`.toLowerCase();
+  if (key.includes("instagram")) {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.9 1.45a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+      </svg>
+    );
+  }
+  if (key.includes("youtube") || key.includes("youtu.be")) {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.9 12l-6.3 3.6Z" />
+      </svg>
+    );
+  }
+  if (key.includes("tiktok")) {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.88-2.88c.26 0 .51.04.75.1V9.36a6.34 6.34 0 0 0-.75-.05A6.34 6.34 0 1 0 15.82 15.6V8.7a8.16 8.16 0 0 0 4.77 1.52V6.79c-.34 0-.67-.04-1-.1Z" />
+      </svg>
+    );
+  }
+  return <ExternalLink className="h-4 w-4" />;
+}
+
 function DesktopDropdown({ label, to, activePrefix, items }) {
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -412,92 +443,135 @@ export default function Layout() {
 
         {/* Footer */}
         <footer className="mt-20 border-t-4 border-brand bg-gradient-to-br from-[#023825] via-[#012c1d] to-slate-950 text-emerald-100">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
-            {/* Identitas */}
-            <div>
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
+            {/* Kolom 1: Identitas & Media Sosial */}
+            <div className="lg:col-span-4">
               <img
                 src="/logo-alkautsar-full.png"
                 alt={`Logo ${namaLengkap}`}
                 className="h-14 w-auto object-contain"
               />
               <p className="mt-4 text-[15px] leading-relaxed text-emerald-100/85">
-                {profil?.tagline || "Digital School"} — {profil?.visi || "Mewujudkan Generasi Islami Berprestasi dan Berkemajuan."}
+                {profil?.tagline || "Digital School"} —{" "}
+                {profil?.visi || "Mewujudkan Generasi Islami Berprestasi dan Berkemajuan."}
               </p>
-              <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
-                <img
-                  src="/logo-muhammadiyah.svg"
-                  alt="Logo Muhammadiyah"
-                  className="h-9 w-9 rounded-full bg-white p-0.5 object-contain"
-                />
-                <span className="text-xs font-medium leading-snug text-emerald-100">
-                  Amal Usaha Persyarikatan
-                  <br />
-                  <strong className="text-white">Muhammadiyah</strong>
-                </span>
+
+              <div className="mt-6">
+                <h3 className="text-xs font-extrabold uppercase tracking-widest text-emerald-300">
+                  Media Sosial
+                </h3>
+                {tautan.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {tautan.map((item) => (
+                      <a
+                        key={item.id}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-brand hover:bg-brand"
+                      >
+                        <SocialIcon nama={item.nama} url={item.url} />
+                        <span>{item.nama}</span>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-2 text-sm text-emerald-300/80">
+                    Tautan media sosial belum tersedia.
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Alamat & Kontak Resmi */}
-            <div>
+            {/* Kolom 2: Alamat & Kontak Resmi */}
+            <div className="lg:col-span-4">
               <h3 className="text-base font-bold uppercase tracking-wider text-emerald-300">
-                Kontak Resmi
+                Kontak
               </h3>
-              <ul className="mt-5 space-y-3.5 text-[15px] text-emerald-100/90">
+              <ul className="mt-5 space-y-4 text-[15px] text-emerald-100/90">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-1 h-5 w-5 shrink-0 text-brand" />
                   <span>{profil?.alamat || "Alamat sedang diperbarui"}</span>
                 </li>
                 {profil?.telepon && (
-                  <li className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 shrink-0 text-brand" />
-                    <span>{profil.telepon}</span>
+                  <li className="flex items-start gap-3">
+                    <Phone className="mt-1 h-5 w-5 shrink-0 text-brand" />
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300/90">
+                        Hotline Admin
+                      </span>
+                      <a
+                        href={`https://wa.me/${profil.telepon.replace(/\D/g, "").replace(/^0/, "62")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-white hover:text-emerald-300"
+                      >
+                        {profil.telepon}
+                      </a>
+                    </div>
                   </li>
                 )}
                 {profil?.email && (
-                  <li className="flex items-center gap-3">
-                    <Mail className="h-5 w-5 shrink-0 text-brand" />
-                    <span>{profil.email}</span>
+                  <li className="flex items-start gap-3">
+                    <Mail className="mt-1 h-5 w-5 shrink-0 text-brand" />
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300/90">
+                        Email
+                      </span>
+                      <a
+                        href={`mailto:${profil.email}`}
+                        className="hover:text-emerald-300"
+                      >
+                        {profil.email}
+                      </a>
+                    </div>
                   </li>
                 )}
                 {profil?.jam_layanan && (
                   <li className="flex items-start gap-3">
                     <Clock className="mt-1 h-5 w-5 shrink-0 text-brand" />
-                    <span>{profil.jam_layanan}</span>
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300/90">
+                        Jam Layanan
+                      </span>
+                      <span className="mt-0.5 block whitespace-pre-line leading-relaxed">
+                        {profil.jam_layanan}
+                      </span>
+                    </div>
                   </li>
                 )}
               </ul>
             </div>
 
-            {/* Tautan Terkait (dari API) */}
-            <div>
-              <h3 className="text-base font-bold uppercase tracking-wider text-emerald-300">
-                Tautan Terkait
-              </h3>
-              {tautan.length > 0 ? (
-                <ul className="mt-5 space-y-3 text-[15px]">
-                  {tautan.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-lg text-emerald-100/90 transition hover:text-emerald-300"
-                      >
-                        <ExternalLink className="h-4 w-4 shrink-0 text-brand" />
-                        {item.nama}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-5 text-[15px] text-emerald-300/80">
-                  Tautan terkait belum tersedia.
-                </p>
-              )}
+            {/* Kolom 3: Lokasi Google Maps */}
+            <div className="lg:col-span-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-bold uppercase tracking-wider text-emerald-300">
+                  Lokasi Sekolah
+                </h3>
+                <a
+                  href={GMAPS_LINK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 hover:text-white"
+                >
+                  Buka Maps
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <div className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-lg">
+                <iframe
+                  title="Lokasi SMP Muhammadiyah Al-Kautsar PK Kartasura"
+                  src={GMAPS_EMBED_URL}
+                  className="h-52 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Disclaimer Tugas & Atribusi Logo Wajib */}
+          {/* Disclaimer Tugas & Atribusi Wajib */}
           <div className="border-t border-white/10 bg-slate-950/60">
             <div className="mx-auto max-w-7xl space-y-2 px-4 py-6 text-sm leading-relaxed text-emerald-200/85 sm:px-6">
               <p className="font-semibold text-emerald-300">
@@ -505,10 +579,8 @@ export default function Layout() {
                 (TIF1336), bukan website resmi {namaLengkap}.
               </p>
               <p className="text-xs text-emerald-200/75 sm:text-sm">
-                Logo sekolah digunakan atas izin pihak {namaLengkap}. Logo Muhammadiyah:
-                K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi
-                CC BY-SA 4.0. Dokumentasi foto bersumber dari pihak sekolah yang tercatat
-                pada repositori proyek.
+                Logo sekolah dan dokumentasi foto digunakan atas izin pihak {namaLengkap} serta
+                sumber publik yang tercatat pada repositori proyek.
               </p>
             </div>
           </div>
