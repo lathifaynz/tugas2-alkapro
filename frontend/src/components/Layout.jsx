@@ -77,11 +77,12 @@ export default function Layout() {
   const loggedIn = isAuthenticated();
   const namaLengkap = profil?.nama || "SMP Muhammadiyah Al-Kautsar PK";
 
-  const headerClass = isHome
-    ? scrolled || mobileOpen
+  const headerClass =
+    scrolled || mobileOpen
       ? "fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-xl transition-all duration-200"
-      : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/90 via-white/65 to-transparent backdrop-blur-[2px] transition-all duration-200"
-    : "sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur-xl";
+      : isHome
+        ? "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/90 via-white/65 to-transparent backdrop-blur-[2px] transition-all duration-200"
+        : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white via-white/85 to-transparent transition-all duration-200";
 
   return (
     <SiteContext.Provider

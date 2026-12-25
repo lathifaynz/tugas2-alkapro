@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BookOpenText,
+  Briefcase,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   ExternalLink,
+  GraduationCap,
   History,
   PlayCircle,
   Target,
@@ -30,6 +35,138 @@ function getYoutubeEmbedUrl(url) {
     return "";
   }
   return "";
+}
+
+function parseTentang(rawText = "") {
+  const parts = rawText.split(/Tujuan Sekolah\s*:/i);
+  const intro = (parts[0] || "").trim();
+  const tujuanRaw = (parts[1] || "").trim();
+  const tujuanItems = tujuanRaw
+    ? tujuanRaw
+        .split("\n")
+        .map((line) => line.replace(/^[-•·\d.)\s]+/, "").trim())
+        .filter(Boolean)
+    : [];
+  return { intro, tujuanItems };
+}
+
+function parseSejarah(rawText = "") {
+  const parts = rawText.split(/Perjalanan Sekolah\s*:/i);
+  const intro = (parts[0] || "").trim();
+  const timelineRaw = (parts[1] || "").trim();
+
+  const timelineItems = timelineRaw
+    ? timelineRaw
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, index) => {
+          const cleaned = line.replace(/^\d+\.\s*/, "");
+          const splitMatch = cleaned.split(/\s*[—–-]\s+/);
+          if (splitMatch.length >= 2) {
+            return {
+              step: String(index + 1).padStart(2, "0"),
+              waktu: splitMatch[0].trim(),
+              keterangan: splitMatch.slice(1).join(" — ").trim(),
+            };
+          }
+          return {
+            step: String(index + 1).padStart(2, "0"),
+            waktu: `Tahap ${index + 1}`,
+            keterangan: cleaned,
+          };
+        })
+    : [];
+
+  return { intro, timelineItems };
+}
+
+function PersonCarousel({ eyebrow, title, icon: Icon, items }) {
+  const trackRef = useRef(null);
+
+  if (!items || items.length === 0) return null;
+
+  const scrollByCards = (direction) => {
+    if (!trackRef.current) return;
+    const distance = Math.max(290, trackRef.current.clientWidth * 0.75);
+    trackRef.current.scrollBy({ left: direction * distance, behavior: "smooth" });
+  };
+
+  return (
+    <section className="pt-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+            <Icon className="h-6 w-6" />
+          </div>
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
+              {eyebrow}
+            </p>
+            <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+              {title}
+            </h2>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollByCards(-1)}
+            aria-label={`Geser kiri ${title}`}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-2xs transition hover:border-brand hover:bg-brand hover:text-white"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCards(1)}
+            aria-label={`Geser kanan ${title}`}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-2xs transition hover:border-brand hover:bg-brand hover:text-white"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
+      >
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className="group relative aspect-[3/4] w-[245px] shrink-0 snap-start overflow-hidden rounded-3xl bg-gradient-to-b from-brand via-brand-dark to-brand-darker shadow-lg shadow-brand/15 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/25 sm:w-[265px]"
+          >
+            {item.foto ? (
+              <img
+                src={item.foto}
+                alt={item.nama}
+                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-brand-darker text-emerald-100">
+                <UserRound className="h-20 w-20" />
+              </div>
+            )}
+
+            {/* Gradasi hijau #009b63 lembut di bawah agar nama & jabatan terbaca tajam */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#003d26] via-[#005c3b]/60 via-32% to-transparent transition-all duration-300 group-hover:from-[#002e1d] group-hover:via-brand/65" />
+
+            {/* Nama & Jabatan di bagian bawah kartu */}
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <h3 className="font-display text-lg font-extrabold leading-snug text-white">
+                {item.nama}
+              </h3>
+              <p className="mt-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 transition-colors group-hover:text-emerald-100">
+                {item.jabatan}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default function ProfilPage() {
@@ -64,8 +201,8 @@ export default function ProfilPage() {
     loadData();
   }, [loadData]);
 
-  if (loading) return <LoadingState label="Memuat profil sekolah..." />;
-  if (error) return <ErrorState message={error} onRetry={loadData} />;
+  if (loading) return <div className="pt-28"><LoadingState label="Memuat profil sekolah..." /></div>;
+  if (error) return <div className="pt-28"><ErrorState message={error} onRetry={loadData} /></div>;
 
   const misiItems =
     Array.isArray(profil?.misi_list) && profil.misi_list.length > 0
@@ -76,116 +213,183 @@ export default function ProfilPage() {
           .filter(Boolean);
 
   const embedVideoUrl = getYoutubeEmbedUrl(profil?.video_profil_url);
+  const { intro: tentangIntro, tujuanItems } = parseTentang(profil?.tentang);
+  const { intro: sejarahIntro, timelineItems } = parseSejarah(profil?.sejarah);
 
   return (
     <div>
       <PageHeader
         eyebrow="Profil Sekolah"
         title={profil?.nama || "Profil Sekolah"}
-        description={`${profil?.tagline || "Digital School"} — Mengenal lebih dekat visi, misi, sejarah, dan pimpinan sekolah.`}
+        description={`${profil?.tagline || "Digital School"} — Mengenal lebih dekat tentang sekolah, perjalanan sejarah, visi, misi, dan pimpinan.`}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        {/* Tentang & Sejarah */}
-        <div className="grid gap-8 lg:grid-cols-2">
-          <section className="card-elevated rounded-3xl p-7 sm:p-9">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
-                <BookOpenText className="h-6 w-6" />
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6">
+        {/* 1. Tentang Kami + Video YouTube Profil (Digabung dalam 1 Seksi) */}
+        <section className="card-elevated rounded-3xl p-7 sm:p-10">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            {/* Teks Tentang Kami */}
+            <div className={profil?.video_profil_url ? "lg:col-span-6" : "lg:col-span-12"}>
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                  <BookOpenText className="h-6 w-6" />
+                </div>
+                <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                  Tentang Kami
+                </h2>
               </div>
-              <h2 className="text-2xl font-extrabold text-emerald-950">
-                Tentang Kami
-              </h2>
+              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-slate-700">
+                {tentangIntro || profil?.tentang}
+              </p>
             </div>
-            <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-slate-700">
-              {profil?.tentang}
-            </p>
-          </section>
 
-          <section className="card-elevated rounded-3xl p-7 sm:p-9">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-800">
-                <History className="h-6 w-6" />
+            {/* Video YouTube Profil */}
+            {profil?.video_profil_url && (
+              <div className="lg:col-span-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-brand-dark">
+                    <PlayCircle className="h-5 w-5 text-brand" />
+                    Video Profil Sekolah
+                  </div>
+                  <a
+                    href={profil.video_profil_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-brand-dark"
+                  >
+                    Tonton di YouTube
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+                {embedVideoUrl && (
+                  <div className="mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-slate-950 shadow-lg ring-1 ring-slate-900/10">
+                    <iframe
+                      src={embedVideoUrl}
+                      title={`Video Profil ${profil.nama}`}
+                      className="h-full w-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
               </div>
-              <h2 className="text-2xl font-extrabold text-emerald-950">
+            )}
+          </div>
+
+          {/* Tujuan Sekolah (Rapi 2 Kolom di Bawah Tentang) */}
+          {tujuanItems.length > 0 && (
+            <div className="mt-9 border-t border-slate-200/80 pt-8">
+              <h3 className="text-lg font-extrabold text-slate-950 sm:text-xl">
+                Tujuan Sekolah
+              </h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {tujuanItems.map((tujuan, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-2xl bg-brand-tint/80 px-4 py-3 text-[15px] leading-relaxed text-slate-700 ring-1 ring-brand/10"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                    <span>{tujuan}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        {/* 2. Sejarah Singkat & Timeline Perjalanan Sekolah */}
+        <section className="card-elevated rounded-3xl p-7 sm:p-10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+              <History className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
+                Jejak Langkah
+              </p>
+              <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
                 Sejarah Singkat
               </h2>
             </div>
-            <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-slate-700">
-              {profil?.sejarah}
-            </p>
-          </section>
-        </div>
+          </div>
 
-        {/* Video Profil Sekolah */}
-        {profil?.video_profil_url && (
-          <section className="card-elevated mt-8 overflow-hidden rounded-3xl p-7 sm:p-9">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-100 text-red-700">
-                  <PlayCircle className="h-6 w-6" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-extrabold text-emerald-950">
-                    Video Profil Sekolah
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    Kenali lingkungan belajar dan kegiatan {profil.nama_singkat}
-                  </p>
-                </div>
+          <p className="mt-5 max-w-4xl whitespace-pre-line text-base leading-relaxed text-slate-700">
+            {sejarahIntro || profil?.sejarah}
+          </p>
+
+          {timelineItems.length > 0 && (
+            <div className="mt-10">
+              <h3 className="text-lg font-extrabold text-slate-950 sm:text-xl">
+                Perjalanan Sekolah
+              </h3>
+
+              {/* Timeline Vertikal Modern */}
+              <div className="relative mt-6 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-brand before:via-brand/40 before:to-brand/15 sm:before:left-6">
+                {timelineItems.map((item) => (
+                  <div key={item.step} className="relative flex items-start gap-5 pl-14 sm:pl-16">
+                    {/* Titik / Badge Nomor Timeline */}
+                    <div className="font-display absolute top-1 left-0 flex h-10 w-10 items-center justify-center rounded-full border-4 border-white bg-brand text-sm font-extrabold text-white shadow-md shadow-brand/30 sm:h-12 sm:w-12 sm:text-base">
+                      {item.step}
+                    </div>
+
+                    {/* Kartu Item Timeline */}
+                    <div className="flex-1 rounded-2xl border border-brand/15 bg-gradient-to-r from-brand-tint/80 to-white p-5 shadow-2xs transition hover:border-brand/35">
+                      <span className="inline-block rounded-full bg-brand-soft px-3.5 py-1 text-xs font-extrabold tracking-wide text-brand-dark">
+                        {item.waktu}
+                      </span>
+                      <p className="mt-2.5 text-base font-medium leading-relaxed text-slate-800">
+                        {item.keterangan}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <a
-                href={profil.video_profil_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
-              >
-                Tonton di YouTube
-                <ExternalLink className="h-4 w-4" />
-              </a>
             </div>
-            {embedVideoUrl && (
-              <div className="mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-slate-950 shadow-lg ring-1 ring-slate-900/10">
-                <iframe
-                  src={embedVideoUrl}
-                  title={`Video Profil ${profil.nama}`}
-                  className="h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            )}
-          </section>
-        )}
+          )}
+        </section>
 
-        {/* Visi & Misi */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-5">
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20 lg:col-span-2">
-            <div className="relative">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
-                <Compass className="h-6 w-6" />
+        {/* 3. Visi & Misi (Atas – Bawah) */}
+        <div className="space-y-6">
+          {/* Visi (Atas) */}
+          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20 sm:p-10">
+            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
+                <Compass className="h-7 w-7" />
               </div>
-              <h2 className="mt-5 text-2xl font-extrabold text-emerald-100">Visi</h2>
-              <p className="font-display mt-4 whitespace-pre-line text-xl font-bold leading-relaxed text-white sm:text-2xl">
-                “{profil?.visi}”
-              </p>
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-100">
+                  Visi Sekolah
+                </p>
+                <p className="font-display mt-2 whitespace-pre-line text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+                  “{profil?.visi}”
+                </p>
+              </div>
             </div>
           </section>
 
-          <section className="card-elevated rounded-3xl p-7 sm:p-9 lg:col-span-3">
+          {/* Misi (Bawah) */}
+          <section className="card-elevated rounded-3xl p-7 sm:p-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                 <Target className="h-6 w-6" />
               </div>
-              <h2 className="text-2xl font-extrabold text-emerald-950">Misi</h2>
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
+                  Arah Pengembangan
+                </p>
+                <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                  Misi Sekolah
+                </h2>
+              </div>
             </div>
+
             <ol className="mt-6 space-y-3.5">
               {misiItems.map((misi, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3.5 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200/70"
+                  className="flex items-start gap-3.5 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200/80 transition hover:bg-brand-tint/60 hover:ring-brand/20"
                 >
-                  <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white">
+                  <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white shadow-xs">
                     {idx + 1}
                   </span>
                   <span className="pt-0.5 text-base font-medium leading-relaxed text-slate-700">
@@ -197,60 +401,131 @@ export default function ProfilPage() {
           </section>
         </div>
 
-        {/* Susunan Pengurus / Pimpinan */}
-        <section className="mt-16">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
-              <Users className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-                Struktur Pimpinan
-              </p>
-              <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                Pengurus &amp; Pimpinan Sekolah
-              </h2>
-            </div>
-          </div>
+        {/* 4. Pohon Struktur Pimpinan Sekolah + Carousel Guru & Staff */}
+        {(() => {
+          const pimpinanList = pengurus.filter((p) => p.urutan <= 6);
+          const guruList = pengurus.filter((p) => p.urutan > 6 && p.urutan < 100);
+          const staffList = pengurus.filter((p) => p.urutan >= 100);
 
-          {pengurus.length === 0 ? (
-            <div className="mt-8">
-              <EmptyState title="Data pengurus belum tersedia." />
-            </div>
-          ) : (
-            <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-              {pengurus.map((item) => (
-                <div
-                  key={item.id}
-                  className="card-elevated card-elevated-hover overflow-hidden rounded-3xl"
-                >
-                  {item.foto ? (
-                    <img
-                      src={item.foto}
-                      alt={item.nama}
-                      className="h-64 w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-64 items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700">
-                      <UserRound className="h-20 w-20" />
-                    </div>
-                  )}
-                  <div className="p-6">
-                    <span className="inline-block rounded-xl bg-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-900">
-                      {item.jabatan}
-                    </span>
-                    <h3 className="mt-3 text-xl font-bold text-slate-900">
-                      {item.nama}
-                    </h3>
-                    <p className="mt-1.5 text-sm font-medium text-slate-500">
-                      Periode: {item.periode}
+          return (
+            <>
+              <section className="pt-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                    <Users className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
+                      Struktur Pimpinan
                     </p>
+                    <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                      Pimpinan Sekolah
+                    </h2>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </section>
+
+                {pimpinanList.length === 0 ? (
+                  <div className="mt-8">
+                    <EmptyState title="Data pimpinan sekolah belum tersedia." />
+                  </div>
+                ) : (
+                  <div className="mt-10 flex flex-col items-center">
+                    {/* Level 1: Kepala Sekolah (Paling Atas di Tengah) */}
+                    {(() => {
+                      const kepala = pimpinanList[0];
+                      return (
+                        <div className="w-full max-w-xs">
+                          <div className="card-elevated card-elevated-hover overflow-hidden rounded-3xl border-t-4 border-t-brand text-center">
+                            {kepala.foto ? (
+                              <img
+                                src={kepala.foto}
+                                alt={kepala.nama}
+                                className="h-72 w-full object-cover object-top"
+                              />
+                            ) : (
+                              <div className="flex h-72 items-center justify-center bg-brand-tint text-brand">
+                                <UserRound className="h-20 w-20" />
+                              </div>
+                            )}
+                            <div className="p-5">
+                              <h3 className="text-lg font-extrabold leading-snug text-slate-950">
+                                {kepala.nama}
+                              </h3>
+                              <p className="mt-1.5 text-sm font-bold text-brand">
+                                {kepala.jabatan}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })()}
+
+                    {/* Garis Penghubung Pohon Struktur & Level 2: Para Wakil Kepala Sekolah */}
+                    {pimpinanList.length > 1 && (
+                      <>
+                        <div className="h-8 w-0.5 bg-brand/40" />
+                        <div className="grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                          {pimpinanList.slice(1).map((item, idx, arr) => (
+                            <div
+                              key={item.id}
+                              className="relative flex flex-col items-center"
+                            >
+                              {idx > 0 && (
+                                <div className="pointer-events-none absolute top-0 -left-2.5 right-1/2 hidden h-0.5 bg-brand/40 lg:block" />
+                              )}
+                              {idx < arr.length - 1 && (
+                                <div className="pointer-events-none absolute top-0 left-1/2 -right-2.5 hidden h-0.5 bg-brand/40 lg:block" />
+                              )}
+                              <div className="hidden h-7 w-0.5 bg-brand/40 lg:block" />
+
+                              <div className="card-elevated card-elevated-hover w-full overflow-hidden rounded-3xl text-center">
+                                {item.foto ? (
+                                  <img
+                                    src={item.foto}
+                                    alt={item.nama}
+                                    className="h-64 w-full object-cover object-top"
+                                  />
+                                ) : (
+                                  <div className="flex h-64 items-center justify-center bg-brand-tint text-brand">
+                                    <UserRound className="h-16 w-16" />
+                                  </div>
+                                )}
+                                <div className="p-5">
+                                  <h3 className="text-base font-extrabold leading-snug text-slate-950">
+                                    {item.nama}
+                                  </h3>
+                                  <p className="mt-1.5 text-sm font-semibold leading-snug text-brand-dark">
+                                    {item.jabatan}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </section>
+
+              {/* 5. Guru (Carousel Horizontal Geser) */}
+              <PersonCarousel
+                eyebrow="Tenaga Pendidik"
+                title="Guru"
+                icon={GraduationCap}
+                items={guruList}
+              />
+
+              {/* 6. Staff / Tenaga Kependidikan (Carousel Horizontal Geser) */}
+              <PersonCarousel
+                eyebrow="Tenaga Kependidikan"
+                title="Staff Sekolah"
+                icon={Briefcase}
+                items={staffList}
+              />
+            </>
+          );
+        })()}
       </div>
     </div>
   );

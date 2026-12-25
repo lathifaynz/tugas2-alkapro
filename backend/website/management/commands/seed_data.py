@@ -166,43 +166,110 @@ class Command(BaseCommand):
             return
 
         data_pengurus = [
+            # === Pimpinan Sekolah (urutan 1-5) ===
             {
-                "nama": "Kepala Sekolah (Belum tersedia)",
+                "nama": "Muhammad Rifqi Nugroho, M.Pd.",
                 "jabatan": "Kepala Sekolah",
                 "periode": "Belum tersedia",
                 "urutan": 1,
-                "foto": "pengurus-1.png",
+                "foto": "kepalasekolah.png",
             },
             {
-                "nama": "Wakil Kepala Sekolah Bidang Kurikulum (Belum tersedia)",
-                "jabatan": "Waka Kurikulum",
+                "nama": "Irma Rachmawati, S.Pd.",
+                "jabatan": "Wakil Kepala Sekolah Bidang Kurikulum",
                 "periode": "Belum tersedia",
                 "urutan": 2,
-                "foto": "pengurus-2.png",
+                "foto": "wakakurikulum.png",
             },
             {
-                "nama": "Wakil Kepala Sekolah Bidang Kesiswaan (Belum tersedia)",
-                "jabatan": "Waka Kesiswaan",
+                "nama": "Rochmad Wahyu Saputro, S.Sos.",
+                "jabatan": "Wakil Kepala Sekolah Bidang SDM dan Humas",
                 "periode": "Belum tersedia",
                 "urutan": 3,
-                "foto": "pengurus-3.png",
+                "foto": "wakahumas.png",
             },
+            {
+                "nama": "Muhammad Wahyu Purnama Putra, S.Pd.",
+                "jabatan": "Wakil Kepala Sekolah Bidang Kesiswaan",
+                "periode": "Belum tersedia",
+                "urutan": 4,
+                "foto": "wakakesiswaan.png",
+            },
+            {
+                "nama": "Wiyono, S.E.",
+                "jabatan": "Wakil Kepala Sekolah Bidang Sarana Prasarana",
+                "periode": "Belum tersedia",
+                "urutan": 5,
+                "foto": "wakasarpras.png",
+            },
+            {
+                "nama": "Arviani Anggar Sari, S.Pd.",
+                "jabatan": "Kepala Tata Usaha",
+                "periode": "Belum tersedia",
+                "urutan": 6,
+                "foto": "buarvi.png",
+            },
+            # === Dewan Guru (urutan 11-35) ===
+            ("Risqy Fatma Ristiawanda, M.Pd.", "Guru Bahasa Arab", "burisqy.png", 11),
+            ("Dwi Nur Muarifah, S.Pd.", "Guru Bahasa Indonesia & Bahasa Jawa", "buifah.png", 12),
+            ("Sella Lukitasari, S.Pd.", "Guru Bahasa Indonesia", "busella.png", 13),
+            ("Rochmad Wahyu Saputro, S.Sos.", "Guru Bimbingan Konseling", "wakahumas.png", 14),
+            ("Sukesi, S.Psi.", "Guru Bimbingan Konseling", "bukesi.png", 15),
+            ("Isnaini Nurul Hasanah, S.Sos.", "Guru Bimbingan Konseling", "buisna.png", 16),
+            ("Wardatul Aini Ghonifyati, S.Sos.", "Guru Bimbingan Konseling", "buwarda.png", 17),
+            ("Irma Rachmawati, S.Pd.", "Guru Bahasa Inggris", "wakakurikulum.png", 18),
+            ("Syarah Niken Asmara, S.Pd.", "Guru Bahasa Inggris", "buniken.png", 19),
+            ("Desi Yulihapsari, M.Pd.", "Guru IPA", "budesi.png", 20),
+            ("Syaifullah, S.Pd.", "Guru IPA & Informatika", "paksyaif.png", 21),
+            ("Aldila Nurul Aini Sulistyowati, S.Pd.", "Guru IPS", "budila.png", 22),
+            ("Sutrisno, S.Kom.", "Guru Informatika", "paksutrisno.png", 23),
+            ("Adira Bintang Permana, S.Pd.", "Guru Informatika", "pakbintang.png", 24),
+            ("Muhammad Wahyu Purnama Putra, S.Pd.", "Guru Matematika", "wakakesiswaan.png", 25),
+            ("Anisa Cahya Aryani, S.Pd.", "Guru Matematika", "buanisa.png", 26),
+            ("Nur Afif Luthfiati, S.Pd.", "Guru Pendidikan Agama Islam", "buafif.png", 27),
+            ("Muhammad Nashrudin, S.Pd.", "Guru Pendidikan Agama Islam", "paknashrudin.png", 28),
+            ("Setioko, S.Pd.", "Guru Pendidikan Agama Islam & Kemuhammadiyahan", "paksetioko.png", 29),
+            ("Amaar Mahyudin Muhammad, S.Pd.", "Guru PJOK", "pakamaar.png", 30),
+            ("Arviani Anggar Sari, S.Pd.", "Guru PPKN", "buarvi.png", 31),
+            ("Rara Fitriani, S.Pd.", "Guru Seni Budaya", "burara.png", 32),
+            ("Mar'athusth Sholihah", "Guru Tahfidz", "busholihah.png", 33),
+            ("Muzalifah Apriani", "Guru Tahfidz", "bumuzalifah.png", 34),
+            ("Wajihan Muzdalifah Arini", "Guru Tahfidz", "buwajihan.jpg", 35),
+            ("Mutia Dewi Anggraini, S.Pd.", "Guru Bahasa Indonesia", "bumutia.png", 36),
+            # === Staff / Tenaga Kependidikan (urutan 101-108) ===
+            ("Wiyono, S.E.", "Koordinator Sarana dan Prasarana", "wakasarpras.png", 101),
+            ("Andri, S.Hum.", "Operator Sekolah & Pustakawan", "pakandri.png", 102),
+            ("Novia Rahma Nuraida, S.Ak.", "Staff Administrasi", "bunovi.png", 103),
+            ("Ayu Dhuhry, S.Sos.", "Staff Administrasi", "buayu.png", 104),
+            ("Anung Kuncoro Aji, S.M.", "Staff BUMS", "pakanung.png", 105),
+            ("Vendy Budiawan", "Staff BUMS", "pakvendy.png", 106),
+            ("Hery Prastyo", "Staff Kebersihan", "pakherry.png", 107),
+            ("Reynaldi Aditya Mahendra", "Staff Kebersihan", "pakreynaldi.png", 108),
+            ("Bagus Gunanto", "Staff Kebersihan", "pakbagus.png", 109),
+            ("Arriska Salma Rosyidah", "Staff Al-Kautsar Mart", "buarriska.png", 110),
         ]
 
-        for item in data_pengurus:
+        for entry in data_pengurus:
+            if isinstance(entry, dict):
+                nama = entry["nama"]
+                jabatan = entry["jabatan"]
+                periode = entry["periode"]
+                urutan = entry["urutan"]
+                foto_file = entry["foto"]
+            else:
+                nama, jabatan, foto_file, urutan = entry
+                periode = "Belum tersedia"
+
             pengurus = Pengurus(
-                nama=item["nama"],
-                jabatan=item["jabatan"],
-                periode=item["periode"],
-                urutan=item["urutan"],
+                nama=nama,
+                jabatan=jabatan,
+                periode=periode,
+                urutan=urutan,
             )
-            pengurus.foto.save(
-                item["foto"],
-                load_or_create_image(item["foto"], (24, 90, 72), item["jabatan"]),
-                save=False,
-            )
+            foto_img = load_or_create_image(foto_file, (0, 125, 80), jabatan)
+            pengurus.foto.save(foto_img.name, foto_img, save=False)
             pengurus.save()
-        self.stdout.write(f"  + {len(data_pengurus)} data Pengurus dibuat.")
+        self.stdout.write(f"  + {len(data_pengurus)} data Pengurus (Pimpinan, Guru & Staff) dibuat.")
 
     def _seed_layanan(self):
         if Layanan.objects.exists():
@@ -284,11 +351,8 @@ class Command(BaseCommand):
                 tanggal_terbit=now - timedelta(days=idx * 3),
                 status=Berita.Status.TERBIT,
             )
-            berita.gambar_sampul.save(
-                f"berita-{idx}.png",
-                load_or_create_image(f"berita-{idx}.png", (30, 64, 110), f"Berita {idx}"),
-                save=False,
-            )
+            berita_img = load_or_create_image(f"berita-{idx}.png", (0, 125, 80), f"Berita {idx}")
+            berita.gambar_sampul.save(berita_img.name, berita_img, save=False)
             berita.save()
 
         # 1 berita draf untuk memastikan tidak muncul di endpoint publik

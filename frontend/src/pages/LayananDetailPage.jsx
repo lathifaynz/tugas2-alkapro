@@ -41,7 +41,7 @@ export default function LayananDetailPage() {
     loadData();
   }, [loadData]);
 
-  if (loading) return <LoadingState label="Memuat detail layanan..." />;
+  if (loading) return <div className="pt-28"><LoadingState label="Memuat detail layanan..." /></div>;
   if (notFound) {
     return (
       <NotFoundPage
@@ -50,7 +50,7 @@ export default function LayananDetailPage() {
       />
     );
   }
-  if (error) return <ErrorState message={error} onRetry={loadData} />;
+  if (error) return <div className="pt-28"><ErrorState message={error} onRetry={loadData} /></div>;
 
   return (
     <div>

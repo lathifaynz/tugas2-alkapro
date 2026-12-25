@@ -9,7 +9,7 @@ export default function NotFoundPage({
   usePageMeta("404 Halaman Tidak Ditemukan", message);
 
   return (
-    <section className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+    <section className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 pt-36 pb-24 text-center sm:px-6">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
         <Compass className="h-8 w-8" />
       </div>

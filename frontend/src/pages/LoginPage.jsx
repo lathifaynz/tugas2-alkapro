@@ -55,7 +55,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-20 sm:px-6">
+    <div className="mx-auto flex max-w-md flex-col justify-center px-4 pt-32 pb-20 sm:px-6">
       <div className="card-elevated rounded-3xl p-8 sm:p-10">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white shadow-lg shadow-brand/25">
           <LockKeyhole className="h-7 w-7" />
