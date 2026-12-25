@@ -67,18 +67,18 @@ function getYoutubeEmbedUrl(url) {
   if (!url) return "";
   try {
     const parsed = new URL(url);
+    let id = "";
     if (parsed.hostname.includes("youtu.be")) {
-      const id = parsed.pathname.replace("/", "").trim();
-      return id ? `https://www.youtube.com/embed/${id}` : "";
+      id = parsed.pathname.replace("/", "").trim();
+    } else if (parsed.hostname.includes("youtube.com")) {
+      id = parsed.searchParams.get("v") || "";
     }
-    if (parsed.hostname.includes("youtube.com")) {
-      const id = parsed.searchParams.get("v");
-      return id ? `https://www.youtube.com/embed/${id}` : "";
-    }
+    return id
+      ? `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0`
+      : "";
   } catch {
     return "";
   }
-  return "";
 }
 
 function getDateParts(isoString) {
