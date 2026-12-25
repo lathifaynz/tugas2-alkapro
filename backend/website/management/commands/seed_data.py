@@ -627,37 +627,62 @@ class Command(BaseCommand):
             self.stdout.write("Agenda sudah ada, melewati.")
             return
 
-        now = timezone.now()
         data_agenda = [
+            # === Agenda Akan Datang (Januari – Maret 2027) ===
             (
-                "Persiapan Semester Genap Tahun Ajaran 2026/2027 (Konfirmasi Jadwal)",
-                now + timedelta(days=14),
-                "SMP Muhammadiyah Al-Kautsar PK",
-                "Jadwal pasti akan diperbarui sesuai kalender akademik sekolah.",
+                "Masuk Semester Genap Tahun Ajaran 2026/2027",
+                datetime(2027, 1, 6, 6, 50, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Hari pertama masuk kegiatan belajar mengajar Semester Genap TA 2026/2027.",
             ),
             (
-                "Sosialisasi Program Sekolah & Penerimaan Murid Baru (Konfirmasi Jadwal)",
-                now + timedelta(days=30),
-                "Aula SMP Muhammadiyah Al-Kautsar PK",
-                "Informasi agenda mendatang akan disesuaikan dengan data resmi sekolah.",
+                "Outing Class",
+                datetime(2027, 1, 27, 7, 0, tzinfo=WIB),
+                "Menyesuaikan jadwal sekolah",
+                "Kegiatan pembelajaran luar kelas (Outing Class) siswa SMP Muhammadiyah Al-Kautsar PK.",
             ),
             (
-                "Pengajian Rutin & Pembinaan Karakter (Konfirmasi Jadwal)",
-                now + timedelta(days=45),
-                "Masjid / Aula Sekolah",
-                "Agenda pembinaan rutin sekolah.",
+                "ASTS 2 (Asesmen Sumatif Tengah Semester 2)",
+                datetime(2027, 2, 17, 7, 0, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Pelaksanaan Asesmen Sumatif Tengah Semester 2 berlangsung pada 17–24 Februari 2027.",
             ),
             (
-                "Penilaian Sumatif Akhir Semester Ganjil (Konfirmasi Jadwal)",
-                now - timedelta(days=20),
-                "SMP Muhammadiyah Al-Kautsar PK",
-                "Agenda terlaksana — tanggal pasti akan disesuaikan dengan data sekolah.",
+                "Baitul Arqam",
+                datetime(2027, 2, 25, 7, 30, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Kegiatan pembinaan keislaman dan kemuhammadiyahan Baitul Arqam pada 25–26 Februari 2027.",
             ),
             (
-                "Peringatan Milad Muhammadiyah 2026 (Konfirmasi Jadwal)",
-                now - timedelta(days=33),
-                "Lingkungan SMP Muhammadiyah Al-Kautsar PK",
-                "Agenda terlaksana — keterangan lengkap disesuaikan hasil wawancara.",
+                "Field Trip",
+                datetime(2027, 3, 22, 7, 0, tzinfo=WIB),
+                "Menyesuaikan jadwal sekolah",
+                "Kegiatan edukatif Field Trip dilaksanakan pada 22–25 Maret 2027.",
+            ),
+            # === Agenda Sudah Terlaksana (November – Desember 2026) ===
+            (
+                "Penerimaan Laporan Hasil Belajar",
+                datetime(2026, 12, 18, 8, 0, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Pembagian laporan hasil belajar (rapor) Semester Ganjil TA 2026/2027.",
+            ),
+            (
+                "Kegiatan Pasca ASATER",
+                datetime(2026, 12, 11, 7, 30, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Rangkaian kegiatan pasca ASATER dilaksanakan pada 11–12 Desember 2026.",
+            ),
+            (
+                "ASATER & Ujian Praktik Ibadah",
+                datetime(2026, 11, 30, 7, 0, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Pelaksanaan ASATER dan Ujian Praktik Ibadah pada 30 November–10 Desember 2026.",
+            ),
+            (
+                "ALKAFEST",
+                datetime(2026, 11, 9, 7, 30, tzinfo=WIB),
+                "SMP Muhammadiyah Al-Kautsar PK Kartasura",
+                "Rangkaian festival dan kegiatan kreativitas siswa ALKAFEST pada 9–14 November 2026.",
             ),
         ]
 

@@ -23,7 +23,7 @@ import {
   getLayananList,
   getProfil,
 } from "../lib/api";
-import { formatTanggal, formatTanggalWaktu } from "../lib/format";
+import { formatTanggal } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
@@ -540,7 +540,7 @@ export default function HomePage() {
                       {item.nama_kegiatan}
                     </h3>
                     <p className="mt-1.5 text-xs font-bold text-brand-dark">
-                      {formatTanggalWaktu(item.waktu_mulai)}
+                      {formatTanggal(item.waktu_mulai)}
                     </p>
                     <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-slate-600">
                       <MapPin className="h-4 w-4 shrink-0 text-brand" />

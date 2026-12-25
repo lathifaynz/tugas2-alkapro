@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { getAgendaList } from "../lib/api";
-import { formatTanggalWaktu } from "../lib/format";
+import { formatTanggal } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHeader from "../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
@@ -51,7 +51,7 @@ function AgendaCard({ item, selesai }) {
           {item.nama_kegiatan}
         </h3>
         <p className="mt-1.5 text-sm font-semibold text-emerald-700">
-          {formatTanggalWaktu(item.waktu_mulai)}
+          {formatTanggal(item.waktu_mulai)}
         </p>
         <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-slate-600">
           <MapPin className="h-4 w-4 shrink-0 text-amber-600" />
