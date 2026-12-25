@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   BookOpenText,
   Briefcase,
@@ -81,7 +82,7 @@ function parseSejarah(rawText = "") {
   return { intro, timelineItems };
 }
 
-function PersonCarousel({ eyebrow, title, icon: Icon, items }) {
+function PersonCarousel({ id, eyebrow, title, icon: Icon, items }) {
   const trackRef = useRef(null);
 
   if (!items || items.length === 0) return null;
@@ -93,7 +94,7 @@ function PersonCarousel({ eyebrow, title, icon: Icon, items }) {
   };
 
   return (
-    <section className="pt-4">
+    <section id={id} className="scroll-mt-28 pt-4">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
@@ -170,6 +171,7 @@ function PersonCarousel({ eyebrow, title, icon: Icon, items }) {
 }
 
 export default function ProfilPage() {
+  const location = useLocation();
   const [profil, setProfil] = useState(null);
   const [pengurus, setPengurus] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -201,6 +203,15 @@ export default function ProfilPage() {
     loadData();
   }, [loadData]);
 
+  useEffect(() => {
+    if (!loading && location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  }, [loading, location.hash]);
+
   if (loading) return <div className="pt-28"><LoadingState label="Memuat profil sekolah..." /></div>;
   if (error) return <div className="pt-28"><ErrorState message={error} onRetry={loadData} /></div>;
 
@@ -226,7 +237,7 @@ export default function ProfilPage() {
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6">
         {/* 1. Tentang Kami + Video YouTube Profil (Digabung dalam 1 Seksi) */}
-        <section className="card-elevated rounded-3xl p-7 sm:p-10">
+        <section id="tentang" className="card-elevated scroll-mt-28 rounded-3xl p-7 sm:p-10">
           <div className="grid items-start gap-8 lg:grid-cols-12">
             {/* Teks Tentang Kami */}
             <div className={profil?.video_profil_url ? "lg:col-span-6" : "lg:col-span-12"}>
@@ -298,7 +309,7 @@ export default function ProfilPage() {
         </section>
 
         {/* 2. Sejarah Singkat & Timeline Perjalanan Sekolah */}
-        <section className="card-elevated rounded-3xl p-7 sm:p-10">
+        <section id="sejarah" className="card-elevated scroll-mt-28 rounded-3xl p-7 sm:p-10">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
               <History className="h-6 w-6" />
@@ -349,7 +360,7 @@ export default function ProfilPage() {
         </section>
 
         {/* 3. Visi & Misi (Atas – Bawah) */}
-        <div className="space-y-6">
+        <div id="visi-misi" className="scroll-mt-28 space-y-6">
           {/* Visi (Atas) */}
           <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20 sm:p-10">
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -409,7 +420,7 @@ export default function ProfilPage() {
 
           return (
             <>
-              <section className="pt-2">
+              <section id="struktur" className="scroll-mt-28 pt-2">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                     <Users className="h-6 w-6" />
@@ -510,6 +521,7 @@ export default function ProfilPage() {
 
               {/* 5. Guru (Carousel Horizontal Geser) */}
               <PersonCarousel
+                id="guru"
                 eyebrow="Tenaga Pendidik"
                 title="Guru"
                 icon={GraduationCap}
@@ -518,6 +530,7 @@ export default function ProfilPage() {
 
               {/* 6. Staff / Tenaga Kependidikan (Carousel Horizontal Geser) */}
               <PersonCarousel
+                id="staff"
                 eyebrow="Tenaga Kependidikan"
                 title="Staff Sekolah"
                 icon={Briefcase}

@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
+  ChevronDown,
   Clock,
   ExternalLink,
   LayoutDashboard,
@@ -26,14 +27,80 @@ export function useSite() {
   return useContext(SiteContext);
 }
 
-const NAV_ITEMS = [
-  { to: "/", label: "Beranda", end: true },
-  { to: "/profil", label: "Profil" },
-  { to: "/layanan", label: "Program" },
-  { to: "/berita", label: "Berita" },
-  { to: "/agenda", label: "Agenda" },
-  { to: "/kontak", label: "Kontak" },
+const PROFIL_SUBMENU = [
+  { to: "/profil#tentang", label: "Tentang Kami" },
+  { to: "/profil#sejarah", label: "Sejarah" },
+  { to: "/profil#visi-misi", label: "Visi & Misi" },
+  { to: "/profil#struktur", label: "Struktur Pimpinan" },
+  { to: "/profil#guru", label: "Guru" },
+  { to: "/profil#staff", label: "Staff Sekolah" },
 ];
+
+const PROGRAM_SUBMENU = [
+  { to: "/layanan/program-khusus-kelas-tahfidz", label: "Program Khusus Kelas Tahfidz" },
+  { to: "/layanan/program-khusus-kelas-ict", label: "Program Khusus Kelas ICT" },
+  { to: "/layanan/ekstrakurikuler", label: "Ekstrakurikuler" },
+  { to: "/layanan#ortom", label: "Ortom (Tapak Suci, IPM, HW)" },
+];
+
+function DesktopDropdown({ label, to, activePrefix, items }) {
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef(null);
+
+  const isActive = location.pathname.startsWith(activePrefix);
+
+  const handleEnter = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+
+  const handleLeave = () => {
+    closeTimer.current = setTimeout(() => setOpen(false), 120);
+  };
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+    >
+      <div className="flex items-center gap-1">
+        <Link
+          to={to}
+          onClick={() => setOpen(false)}
+          className={`relative inline-flex items-center gap-1 py-2 text-[15px] font-semibold transition ${
+            isActive
+              ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-brand"
+              : "text-slate-800 hover:text-brand"
+          }`}
+        >
+          {label}
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-200 ${
+              open ? "rotate-180 text-brand" : "text-slate-500"
+            }`}
+          />
+        </Link>
+      </div>
+
+      {open && (
+        <div className="absolute top-full left-0 z-50 mt-2 w-64 rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/10">
+          {items.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-brand-soft hover:text-brand-dark"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Layout() {
   const location = useLocation();
@@ -44,6 +111,7 @@ export default function Layout() {
   const [siteLoading, setSiteLoading] = useState(true);
   const [siteError, setSiteError] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileDropdown, setMobileDropdown] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   const loadSite = async () => {
@@ -84,6 +152,13 @@ export default function Layout() {
         ? "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/90 via-white/65 to-transparent backdrop-blur-[2px] transition-all duration-200"
         : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white via-white/85 to-transparent transition-all duration-200";
 
+  const navLinkClass = ({ isActive }) =>
+    `relative py-2 text-[15px] font-semibold transition ${
+      isActive
+        ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-brand"
+        : "text-slate-800 hover:text-brand"
+    }`;
+
   return (
     <SiteContext.Provider
       value={{ profil, tautan, siteLoading, siteError, reloadSite: loadSite }}
@@ -116,27 +191,40 @@ export default function Layout() {
               </div>
             </Link>
 
-            {/* Desktop Nav dengan Garis Bawah Aktif */}
+            {/* Desktop Nav dengan Dropdown Profil & Program */}
             <nav
               className="hidden items-center gap-7 lg:flex"
               aria-label="Navigasi utama"
             >
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `relative py-2 text-[15px] font-semibold transition ${
-                      isActive
-                        ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-brand"
-                        : "text-slate-800 hover:text-brand"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+              <NavLink to="/" end className={navLinkClass}>
+                Beranda
+              </NavLink>
+
+              <DesktopDropdown
+                label="Profil"
+                to="/profil"
+                activePrefix="/profil"
+                items={PROFIL_SUBMENU}
+              />
+
+              <DesktopDropdown
+                label="Program"
+                to="/layanan"
+                activePrefix="/layanan"
+                items={PROGRAM_SUBMENU}
+              />
+
+              <NavLink to="/berita" className={navLinkClass}>
+                Berita
+              </NavLink>
+
+              <NavLink to="/agenda" className={navLinkClass}>
+                Agenda
+              </NavLink>
+
+              <NavLink to="/kontak" className={navLinkClass}>
+                Kontak
+              </NavLink>
 
               <Link
                 to={loggedIn ? "/kelola" : "/masuk"}
@@ -167,30 +255,134 @@ export default function Layout() {
             </button>
           </div>
 
-          {/* Mobile Drawer */}
+          {/* Mobile Drawer dengan Accordion Profil & Program */}
           {mobileOpen && (
             <nav
-              className="border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:hidden"
+              className="max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:hidden"
               aria-label="Navigasi seluler"
             >
-              <div className="flex flex-col gap-1.5">
-                {NAV_ITEMS.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `rounded-xl px-4 py-3 text-base font-semibold ${
-                        isActive
-                          ? "bg-brand-soft text-brand-dark"
-                          : "text-slate-700 hover:bg-slate-100"
-                      }`
+              <div className="flex flex-col gap-1">
+                <NavLink
+                  to="/"
+                  end
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-4 py-3 text-base font-semibold ${
+                      isActive
+                        ? "bg-brand-soft text-brand-dark"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`
+                  }
+                >
+                  Beranda
+                </NavLink>
+
+                {/* Mobile Profil Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileDropdown((cur) => (cur === "profil" ? "" : "profil"))
                     }
+                    className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-slate-100"
                   >
-                    {item.label}
-                  </NavLink>
-                ))}
+                    <span>Profil</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${
+                        mobileDropdown === "profil" ? "rotate-180 text-brand" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileDropdown === "profil" && (
+                    <div className="mt-1 ml-4 flex flex-col gap-1 border-l-2 border-brand/25 pl-3">
+                      {PROFIL_SUBMENU.map((item) => (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-brand-soft hover:text-brand-dark"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile Program Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileDropdown((cur) => (cur === "program" ? "" : "program"))
+                    }
+                    className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    <span>Program</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${
+                        mobileDropdown === "program" ? "rotate-180 text-brand" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileDropdown === "program" && (
+                    <div className="mt-1 ml-4 flex flex-col gap-1 border-l-2 border-brand/25 pl-3">
+                      {PROGRAM_SUBMENU.map((item) => (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-brand-soft hover:text-brand-dark"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <NavLink
+                  to="/berita"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-4 py-3 text-base font-semibold ${
+                      isActive
+                        ? "bg-brand-soft text-brand-dark"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`
+                  }
+                >
+                  Berita
+                </NavLink>
+
+                <NavLink
+                  to="/agenda"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-4 py-3 text-base font-semibold ${
+                      isActive
+                        ? "bg-brand-soft text-brand-dark"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`
+                  }
+                >
+                  Agenda
+                </NavLink>
+
+                <NavLink
+                  to="/kontak"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-4 py-3 text-base font-semibold ${
+                      isActive
+                        ? "bg-brand-soft text-brand-dark"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`
+                  }
+                >
+                  Kontak
+                </NavLink>
+
                 <Link
                   to={loggedIn ? "/kelola" : "/masuk"}
                   onClick={() => setMobileOpen(false)}

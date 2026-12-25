@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 import { getLayananList } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -46,6 +46,7 @@ function ProgramGrid({ items }) {
 }
 
 export default function LayananListPage() {
+  const location = useLocation();
   const [layanan, setLayanan] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -71,6 +72,15 @@ export default function LayananListPage() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    if (!loading && location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  }, [loading, location.hash]);
 
   const programUtama = layanan.filter((item) => item.urutan <= 3);
   const ortomList = layanan.filter((item) => item.urutan > 3);
@@ -110,7 +120,7 @@ export default function LayananListPage() {
         )}
 
         {!loading && !error && ortomList.length > 0 && (
-          <section>
+          <section id="ortom" className="scroll-mt-28">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                 <ShieldCheck className="h-6 w-6" />
