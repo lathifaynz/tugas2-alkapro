@@ -39,7 +39,7 @@ function getYoutubeEmbedUrl(url) {
 }
 
 function parseTentang(rawText = "") {
-  const parts = rawText.split(/Tujuan Sekolah\s*:/i);
+  const parts = rawText.replace(/\r\n/g, "\n").split(/Tujuan Sekolah\s*:/i);
   const intro = (parts[0] || "").trim();
   const tujuanRaw = (parts[1] || "").trim();
   const tujuanItems = tujuanRaw
@@ -52,7 +52,7 @@ function parseTentang(rawText = "") {
 }
 
 function parseSejarah(rawText = "") {
-  const parts = rawText.split(/Perjalanan Sekolah\s*:/i);
+  const parts = rawText.replace(/\r\n/g, "\n").split(/Perjalanan Sekolah\s*:/i);
   const intro = (parts[0] || "").trim();
   const timelineRaw = (parts[1] || "").trim();
 

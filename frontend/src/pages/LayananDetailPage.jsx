@@ -18,9 +18,10 @@ import { ErrorState, LoadingState } from "../components/StateViews";
 import NotFoundPage from "./NotFoundPage";
 
 function parseDeskripsiSections(raw = "") {
-  if (!raw || !raw.includes("## ")) return null;
+  const normalized = (raw || "").replace(/\r\n/g, "\n");
+  if (!normalized || !normalized.includes("## ")) return null;
 
-  const chunks = raw.split(/^## /m).filter((c) => c.trim());
+  const chunks = normalized.split(/^## /m).filter((c) => c.trim());
   return chunks.map((chunk) => {
     const lines = chunk.split("\n");
     const heading = lines[0].trim();

@@ -156,8 +156,11 @@ export default function HomePage() {
   const heroImage = profil?.gambar_utama || "/hero-gedung.jpg";
   const embedVideoUrl = getYoutubeEmbedUrl(profil?.video_profil_url);
   const profilParagraf = (profil?.tentang || "")
-    .split("\n\n")
-    .filter((p) => p.trim() && !p.trim().startsWith("Tujuan Sekolah"))
+    .replace(/\r\n/g, "\n")
+    .split(/Tujuan Sekolah\s*:/i)[0]
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
     .slice(0, 2);
 
   return (
