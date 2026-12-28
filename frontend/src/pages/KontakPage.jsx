@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, Send } from "lucide-react";
 import { ApiError, kirimPesan } from "../lib/api";
+import { formatJamLayanan } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSite } from "../components/Layout";
 import PageHeader from "../components/PageHeader";
@@ -79,7 +80,7 @@ export default function KontakPage() {
       <PageHeader
         eyebrow="Hubungi Kami"
         title="Kontak & Kirim Pesan"
-        description="Punya pertanyaan seputar program sekolah, kegiatan, atau pendaftaran? Hubungi sekretariat atau kirim pesan langsung."
+        description="Punya pertanyaan seputar program sekolah, kegiatan, atau pendaftaran siswa baru? Kirim pesan langsung melalui formulir di bawah ini."
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
@@ -92,7 +93,7 @@ export default function KontakPage() {
                   Informasi
                 </h2>
                 <p className="mt-2 text-sm text-emerald-100/85">
-                  Silakan hubungi kami pada jam operasional sekolah.
+                  Alamat dan jam operasional SMP Muhammadiyah Al-Kautsar PK Kartasura.
                 </p>
 
                 <ul className="mt-7 space-y-5 text-[15px] text-emerald-50">
@@ -155,7 +156,7 @@ export default function KontakPage() {
                         Jam Layanan
                       </span>
                       <span className="mt-0.5 block whitespace-pre-line leading-relaxed">
-                        {profil?.jam_layanan || "Belum tersedia"}
+                        {formatJamLayanan(profil?.jam_layanan) || "Belum tersedia"}
                       </span>
                     </div>
                   </li>

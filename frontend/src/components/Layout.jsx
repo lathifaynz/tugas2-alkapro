@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getProfil, getTautan } from "../lib/api";
 import { isAuthenticated } from "../lib/auth";
+import { formatJamLayanan } from "../lib/format";
 
 const SiteContext = createContext({
   profil: null,
@@ -549,7 +550,7 @@ export default function Layout() {
                         Jam Layanan
                       </span>
                       <span className="mt-0.5 block whitespace-pre-line leading-relaxed">
-                        {profil.jam_layanan}
+                        {formatJamLayanan(profil.jam_layanan)}
                       </span>
                     </div>
                   </li>

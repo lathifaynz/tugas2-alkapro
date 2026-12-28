@@ -31,3 +31,18 @@ export function toDatetimeLocalValue(isoString) {
     date.getHours()
   )}:${pad(date.getMinutes())}`;
 }
+
+export function formatJamLayanan(raw = "") {
+  if (!raw) return "";
+  return String(raw)
+    .replace(/\r\n/g, "\n")
+    .replace(/\s*\|\s*/g, "\n")
+    .replace(
+      /(\d(?:\s*WIB)?)\s*(?=(?:Senin|Selasa|Rabu|Kamis|Jumat|Jum'at|Sabtu|Ahad|Minggu)\b)/gi,
+      "$1\n"
+    )
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join("\n");
+}

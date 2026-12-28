@@ -166,14 +166,14 @@ export default function HomePage() {
     <div>
       {/* 1. Hero Editorial Terang */}
       <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#f4f7f5] pt-24 pb-16 sm:min-h-[620px] sm:pt-28 sm:pb-20 lg:min-h-[690px]">
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[64%]">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[64%]">
           <img
             src={heroImage}
             alt={profil?.nama || "Gedung SMP Muhammadiyah Al-Kautsar PK"}
             className="animate-hero-zoom h-full w-full object-cover object-center lg:object-right"
           />
-          {/* Scrim responsif agar teks selalu mudah dibaca di layar HP hingga desktop */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f4f7f5] via-[#f4f7f5]/92 via-55% to-[#f4f7f5]/45 sm:via-45% sm:to-[#f4f7f5]/20 lg:from-[#f4f7f5] lg:via-[#f4f7f5]/72 lg:via-28% lg:to-transparent" />
+          {/* Scrim responsif agar tepi gambar menyatu mulus tanpa garis potong */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f4f7f5] from-5% via-[#f4f7f5]/92 via-55% to-[#f4f7f5]/45 sm:via-45% sm:to-[#f4f7f5]/20 lg:from-[#f4f7f5] lg:from-4% lg:via-[#f4f7f5]/78 lg:via-30% lg:to-transparent" />
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/85 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#fafbfa] to-transparent" />
         </div>
