@@ -33,8 +33,8 @@ Tugas 2 — Pemrograman Web berbasis Framework (**TIF1336**): Website Amal Usaha
 
 | Jenis Data | Sumber | Tanggal Diambil |
 |---|---|---|
-| Profil sekolah, sejarah, visi & misi, tujuan sekolah, alamat, kontak resmi, jam layanan, dan 3 angka penting (Tahun Berdiri 2009, Siswa Aktif 345, Akreditasi A) | Website resmi `alkapro.id` & konfirmasi pihak guru SMP Muhammadiyah Al-Kautsar PK Kartasura | Desember 2026 |
-| Foto gedung sekolah, logo sekolah, serta 42 data & foto Pimpinan, Guru, dan Staff | Dokumentasi resmi pihak SMP Muhammadiyah Al-Kautsar PK Kartasura & `alkapro.id` | Desember 2026 |
+| Profil sekolah, sejarah, visi & misi, tujuan sekolah, alamat, kontak resmi, jam layanan, dan 3 angka penting (Guru & Staff 41, Siswa Aktif 344, Akreditasi A) | Website resmi `alkapro.id` & konfirmasi pihak guru SMP Muhammadiyah Al-Kautsar PK Kartasura | Desember 2026 |
+| Foto gedung sekolah, logo sekolah, serta 40 data & foto Pimpinan, Guru, dan Staff | Dokumentasi resmi pihak SMP Muhammadiyah Al-Kautsar PK Kartasura & `alkapro.id` | Desember 2026 |
 | Video profil sekolah | Kanal YouTube resmi `@ALKAPROTV` (`https://youtu.be/5vcVvIlxxvw`) | Desember 2026 |
 | Program Unggulan (Kelas Tahfidz, Kelas ICT, Ekstrakurikuler) & Ortom (Tapak Suci, IPM, Hizbul Wathan) beserta foto | Informasi resmi sekolah & `alkapro.id` | Desember 2026 |
 | Berita 1: Kemah Hizbul Wathan 2026 | `alkapro.id` | Desember 2026 |

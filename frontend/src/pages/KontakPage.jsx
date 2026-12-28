@@ -88,7 +88,7 @@ export default function KontakPage() {
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20">
               <div className="relative">
                 <h2 className="text-2xl font-extrabold text-white">
-                  Informasi Sekretariat
+                  Informasi
                 </h2>
                 <p className="mt-2 text-sm text-emerald-100/85">
                   Silakan hubungi kami pada jam operasional sekolah.
@@ -116,7 +116,7 @@ export default function KontakPage() {
                       <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
                         Hotline Admin
                       </span>
-                      {profil?.telepon ? (
+                      {profil?.telepon && /\d{6,}/.test(profil.telepon) ? (
                         <a
                           href={`https://wa.me/${profil.telepon.replace(/\D/g, "").replace(/^0/, "62")}`}
                           target="_blank"
@@ -126,23 +126,25 @@ export default function KontakPage() {
                           {profil.telepon}
                         </a>
                       ) : (
-                        <span className="mt-0.5 block">Belum tersedia</span>
+                        <span className="mt-0.5 block">
+                          {profil?.telepon || "Belum tersedia"}
+                        </span>
                       )}
                     </div>
                   </li>
-                  <li className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
-                        Email Resmi
-                      </span>
-                      <span className="mt-0.5 block">
-                        {profil?.email || "Belum tersedia"}
-                      </span>
-                    </div>
-                  </li>
+                  {profil?.email && (
+                    <li className="flex items-start gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+                        <Mail className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                          Email Resmi
+                        </span>
+                        <span className="mt-0.5 block">{profil.email}</span>
+                      </div>
+                    </li>
+                  )}
                   <li className="flex items-start gap-3.5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-300">
                       <Clock className="h-5 w-5" />

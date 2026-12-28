@@ -500,14 +500,20 @@ export default function Layout() {
                       <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300/90">
                         Hotline Admin
                       </span>
-                      <a
-                        href={`https://wa.me/${profil.telepon.replace(/\D/g, "").replace(/^0/, "62")}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-white hover:text-emerald-300"
-                      >
-                        {profil.telepon}
-                      </a>
+                      {/\d{6,}/.test(profil.telepon) ? (
+                        <a
+                          href={`https://wa.me/${profil.telepon.replace(/\D/g, "").replace(/^0/, "62")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-white hover:text-emerald-300"
+                        >
+                          {profil.telepon}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-white">
+                          {profil.telepon}
+                        </span>
+                      )}
                     </div>
                   </li>
                 )}

@@ -27,10 +27,10 @@ import { formatTanggal } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
-// Ganti URL ini dengan tautan resmi portal Info PSB 2027/2028 bila tersedia
-const PSB_PORTAL_URL = "";
+// Tautan resmi portal Info PSB 2027/2028
+const PSB_PORTAL_URL = "https://bit.ly/FORMULIRPSB2728";
 
-const STAT_ICONS = [GraduationCap, Users, Award];
+const STAT_ICONS = [Users, GraduationCap, Award];
 
 const KEUNGGULAN_ITEMS = [
   {
