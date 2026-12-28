@@ -6,17 +6,16 @@ export default function PageHeader({ eyebrow, title, description, children }) {
   const bgImage = profil?.gambar_utama || "/hero-gedung.jpg";
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/80 bg-white pt-24 pb-10 sm:pt-32 sm:pb-16">
-      {/* Foto gedung lembut sebagai latar belakang header halaman */}
+    <section className="hero-ambient relative overflow-hidden border-b border-emerald-900/[0.08] pt-24 pb-10 sm:pt-32 sm:pb-16">
+      {/* Foto gedung sangat lembut di belakang efek glass + gradasi */}
       <img
         src={bgImage}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-40"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-20"
       />
-      {/* Gradasi terang lembut agar teks selalu tajam di layar HP maupun desktop */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white/60 via-40% to-[#fafbfa]/90" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/45 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/90 via-white/75 to-[#f8fbfa]/95" />
+      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#0ca678]/15 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

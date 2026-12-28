@@ -237,78 +237,95 @@ export default function ProfilPage() {
       />
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
-        {/* 1. Tentang Kami + Video YouTube Profil (Digabung dalam 1 Seksi) */}
+        {/* 1. Tentang Kami + Video YouTube (Desktop: Kiri Teks / Kanan Video; HP: Judul -> Video -> Paragraf) */}
         <Reveal>
           <section id="tentang" className="card-elevated scroll-mt-28 rounded-2xl p-6 sm:p-10">
-          <div className="grid items-start gap-8 lg:grid-cols-12">
-            {/* Teks Tentang Kami */}
-            <div className={profil?.video_profil_url ? "lg:col-span-6" : "lg:col-span-12"}>
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                  <BookOpenText className="h-6 w-6" />
+            <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-4">
+              {/* Judul Tentang Kami */}
+              <div
+                className={
+                  profil?.video_profil_url
+                    ? "lg:col-span-6 lg:col-start-1 lg:row-start-1"
+                    : "lg:col-span-12"
+                }
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-md shadow-brand/20">
+                    <BookOpenText className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                    Tentang Kami
+                  </h2>
                 </div>
-                <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                  Tentang Kami
-                </h2>
               </div>
-              <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-slate-700">
-                {tentangIntro || profil?.tentang}
-              </p>
+
+              {/* Video YouTube Profil (HP: tepat di bawah judul Tentang Kami; Desktop: kolom kanan) */}
+              {profil?.video_profil_url && (
+                <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-dark sm:text-sm">
+                      <PlayCircle className="h-5 w-5 text-brand" />
+                      Video Profil Sekolah
+                    </div>
+                    <a
+                      href={profil.video_profil_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-brand-gradient inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white"
+                    >
+                      Tonton di YouTube
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                  {embedVideoUrl && (
+                    <div className="glass-panel mt-4 rounded-3xl p-2">
+                      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-slate-950">
+                        <iframe
+                          src={embedVideoUrl}
+                          title={`Video Profil ${profil.nama}`}
+                          className="h-full w-full border-0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Paragraf Tentang Kami (HP: di bawah video; Desktop: kiri bawah) */}
+              <div
+                className={
+                  profil?.video_profil_url
+                    ? "lg:col-span-6 lg:col-start-1 lg:row-start-2"
+                    : "lg:col-span-12"
+                }
+              >
+                <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-700 sm:text-base">
+                  {tentangIntro || profil?.tentang}
+                </p>
+              </div>
             </div>
 
-            {/* Video YouTube Profil */}
-            {profil?.video_profil_url && (
-              <div className="lg:col-span-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-brand-dark">
-                    <PlayCircle className="h-5 w-5 text-brand" />
-                    Video Profil Sekolah
-                  </div>
-                  <a
-                    href={profil.video_profil_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-brand-dark"
-                  >
-                    Tonton di YouTube
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-                {embedVideoUrl && (
-                  <div className="mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-slate-950 shadow-lg ring-1 ring-slate-900/10">
-                    <iframe
-                      src={embedVideoUrl}
-                      title={`Video Profil ${profil.nama}`}
-                      className="h-full w-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                )}
+            {/* Tujuan Sekolah (Rapi 2 Kolom di Bawah Video dengan Animasi Bertahap) */}
+            {tujuanItems.length > 0 && (
+              <div className="mt-9 border-t border-slate-200/80 pt-8">
+                <h3 className="text-lg font-extrabold text-slate-950 sm:text-xl">
+                  Tujuan Sekolah
+                </h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {tujuanItems.map((tujuan, idx) => (
+                    <Reveal key={idx} as="li" delay={Math.min(idx * 55, 320)}>
+                      <div className="card-elevated-hover flex h-full items-start gap-3 rounded-2xl border border-brand/15 bg-brand-tint/80 px-4 py-3.5 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                        <span>{tujuan}</span>
+                      </div>
+                    </Reveal>
+                  ))}
+                </ul>
               </div>
             )}
-          </div>
-
-          {/* Tujuan Sekolah (Rapi 2 Kolom di Bawah Tentang) */}
-          {tujuanItems.length > 0 && (
-            <div className="mt-9 border-t border-slate-200/80 pt-8">
-              <h3 className="text-lg font-extrabold text-slate-950 sm:text-xl">
-                Tujuan Sekolah
-              </h3>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {tujuanItems.map((tujuan, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3 rounded-2xl bg-brand-tint/80 px-4 py-3 text-[15px] leading-relaxed text-slate-700 ring-1 ring-brand/10"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-                    <span>{tujuan}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
+          </section>
         </Reveal>
 
         {/* 2. Sejarah Singkat & Timeline Perjalanan Sekolah */}
@@ -340,23 +357,25 @@ export default function ProfilPage() {
 
               {/* Timeline Vertikal Modern */}
               <div className="relative mt-6 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-brand before:via-brand/40 before:to-brand/15 sm:before:left-6">
-                {timelineItems.map((item) => (
-                  <div key={item.step} className="relative flex items-start gap-5 pl-14 sm:pl-16">
-                    {/* Titik / Badge Nomor Timeline */}
-                    <div className="font-display absolute top-1 left-0 flex h-10 w-10 items-center justify-center rounded-full border-4 border-white bg-brand text-sm font-extrabold text-white shadow-md shadow-brand/30 sm:h-12 sm:w-12 sm:text-base">
-                      {item.step}
-                    </div>
+                {timelineItems.map((item, idx) => (
+                  <Reveal key={item.step} delay={idx * 85}>
+                    <div className="group relative flex items-start gap-5 pl-14 sm:pl-16">
+                      {/* Titik / Badge Nomor Timeline */}
+                      <div className="font-display absolute top-1 left-0 flex h-10 w-10 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-[#007d50] via-[#009b63] to-[#0ca678] text-sm font-extrabold text-white shadow-md shadow-brand/30 transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12 sm:text-base">
+                        {item.step}
+                      </div>
 
-                    {/* Kartu Item Timeline */}
-                    <div className="flex-1 rounded-2xl border border-brand/15 bg-gradient-to-r from-brand-tint/80 to-white p-5 shadow-2xs transition hover:border-brand/35">
-                      <span className="inline-block rounded-full bg-brand-soft px-3.5 py-1 text-xs font-extrabold tracking-wide text-brand-dark">
-                        {item.waktu}
-                      </span>
-                      <p className="mt-2.5 text-base font-medium leading-relaxed text-slate-800">
-                        {item.keterangan}
-                      </p>
+                      {/* Kartu Item Timeline */}
+                      <div className="card-elevated-hover flex-1 rounded-2xl border border-brand/15 bg-gradient-to-r from-brand-tint/80 to-white p-5">
+                        <span className="inline-block rounded-full bg-brand-soft px-3.5 py-1 text-xs font-extrabold tracking-wide text-brand-dark">
+                          {item.waktu}
+                        </span>
+                        <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-800 sm:text-base">
+                          {item.keterangan}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -368,7 +387,11 @@ export default function ProfilPage() {
         <Reveal>
         <div id="visi-misi" className="scroll-mt-28 space-y-6">
           {/* Visi (Atas) */}
-          <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-[#063826] p-7 text-white shadow-lg sm:p-10">
+          <section className="surface-gradient-dark relative overflow-hidden rounded-3xl border border-emerald-400/20 p-7 text-white shadow-xl shadow-emerald-950/15 sm:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 h-60 w-60 rounded-full bg-[#0ca678]/30 blur-3xl"
+            />
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
                 <Compass className="h-7 w-7" />
@@ -402,17 +425,16 @@ export default function ProfilPage() {
 
             <ol className="mt-6 space-y-3.5">
               {misiItems.map((misi, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-3.5 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200/80 transition hover:bg-brand-tint/60 hover:ring-brand/20"
-                >
-                  <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white shadow-xs">
-                    {idx + 1}
-                  </span>
-                  <span className="pt-0.5 text-base font-medium leading-relaxed text-slate-700">
-                    {misi}
-                  </span>
-                </li>
+                <Reveal key={idx} as="li" delay={idx * 65}>
+                  <div className="card-elevated-hover flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white/90 p-4">
+                    <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#007d50] via-[#009b63] to-[#0ca678] text-sm font-extrabold text-white shadow-xs">
+                      {idx + 1}
+                    </span>
+                    <span className="pt-0.5 text-sm font-medium leading-relaxed text-slate-700 sm:text-base">
+                      {misi}
+                    </span>
+                  </div>
+                </Reveal>
               ))}
             </ol>
           </section>
@@ -452,14 +474,16 @@ export default function ProfilPage() {
                     {(() => {
                       const kepala = pimpinanList[0];
                       return (
-                        <div className="w-full max-w-xs">
-                          <div className="card-elevated card-elevated-hover overflow-hidden rounded-3xl border-t-4 border-t-brand text-center">
+                        <Reveal className="w-full max-w-xs">
+                          <div className="card-elevated card-elevated-hover group overflow-hidden rounded-3xl border-t-4 border-t-brand text-center">
                             {kepala.foto ? (
-                              <img
-                                src={kepala.foto}
-                                alt={kepala.nama}
-                                className="h-72 w-full object-cover object-top"
-                              />
+                              <div className="overflow-hidden">
+                                <img
+                                  src={kepala.foto}
+                                  alt={kepala.nama}
+                                  className="h-72 w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.05]"
+                                />
+                              </div>
                             ) : (
                               <div className="flex h-72 items-center justify-center bg-brand-tint text-brand">
                                 <UserRound className="h-20 w-20" />
@@ -474,7 +498,7 @@ export default function ProfilPage() {
                               </p>
                             </div>
                           </div>
-                        </div>
+                        </Reveal>
                       );
                     })()}
 
@@ -484,8 +508,9 @@ export default function ProfilPage() {
                         <div className="h-8 w-0.5 bg-brand/40" />
                         <div className="grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-5">
                           {pimpinanList.slice(1).map((item, idx, arr) => (
-                            <div
+                            <Reveal
                               key={item.id}
+                              delay={idx * 75}
                               className="relative flex flex-col items-center"
                             >
                               {idx > 0 && (
@@ -496,13 +521,16 @@ export default function ProfilPage() {
                               )}
                               <div className="hidden h-7 w-0.5 bg-brand/40 lg:block" />
 
-                              <div className="card-elevated card-elevated-hover w-full overflow-hidden rounded-3xl text-center">
+                              <div className="card-elevated card-elevated-hover group w-full overflow-hidden rounded-3xl text-center">
                                 {item.foto ? (
-                                  <img
-                                    src={item.foto}
-                                    alt={item.nama}
-                                    className="h-64 w-full object-cover object-top"
-                                  />
+                                  <div className="overflow-hidden">
+                                    <img
+                                      src={item.foto}
+                                      alt={item.nama}
+                                      loading="lazy"
+                                      className="h-64 w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.05]"
+                                    />
+                                  </div>
                                 ) : (
                                   <div className="flex h-64 items-center justify-center bg-brand-tint text-brand">
                                     <UserRound className="h-16 w-16" />
@@ -517,7 +545,7 @@ export default function ProfilPage() {
                                   </p>
                                 </div>
                               </div>
-                            </div>
+                            </Reveal>
                           ))}
                         </div>
                       </>
@@ -527,22 +555,26 @@ export default function ProfilPage() {
               </section>
 
               {/* 5. Guru (Carousel Horizontal Geser) */}
-              <PersonCarousel
-                id="guru"
-                eyebrow="Tenaga Pendidik"
-                title="Guru"
-                icon={GraduationCap}
-                items={guruList}
-              />
+              <Reveal>
+                <PersonCarousel
+                  id="guru"
+                  eyebrow="Tenaga Pendidik"
+                  title="Guru"
+                  icon={GraduationCap}
+                  items={guruList}
+                />
+              </Reveal>
 
               {/* 6. Staff / Tenaga Kependidikan (Carousel Horizontal Geser) */}
-              <PersonCarousel
-                id="staff"
-                eyebrow="Tenaga Kependidikan"
-                title="Staff Sekolah"
-                icon={Briefcase}
-                items={staffList}
-              />
+              <Reveal delay={80}>
+                <PersonCarousel
+                  id="staff"
+                  eyebrow="Tenaga Kependidikan"
+                  title="Staff Sekolah"
+                  icon={Briefcase}
+                  items={staffList}
+                />
+              </Reveal>
             </>
           );
         })()}

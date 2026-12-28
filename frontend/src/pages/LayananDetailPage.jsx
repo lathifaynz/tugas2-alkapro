@@ -15,6 +15,7 @@ import { ApiError, getLayananDetail } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHeader from "../components/PageHeader";
 import { ErrorState, LoadingState } from "../components/StateViews";
+import { Reveal, SectionKicker } from "../components/Reveal";
 import NotFoundPage from "./NotFoundPage";
 
 function parseDeskripsiSections(raw = "") {
@@ -136,70 +137,79 @@ export default function LayananDetailPage() {
       >
         <a
           href="#tentang-program"
-          className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark"
+          className="btn-brand-gradient group inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white sm:w-auto"
         >
           Kenali Program Kami
-          <ArrowDown className="h-4 w-4" />
+          <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
         </a>
       </PageHeader>
 
       <div
         id="tentang-program"
-        className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6"
+        className="mx-auto max-w-6xl scroll-mt-24 space-y-12 px-4 py-10 sm:px-6 sm:py-14"
       >
-        <Link
-          to="/layanan"
-          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-brand-dark shadow-2xs transition hover:bg-brand-soft"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Kembali ke Daftar Program
-        </Link>
+        <Reveal>
+          <Link
+            to="/layanan"
+            className="btn-glass group inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-brand-dark"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
+            Kembali ke Daftar Program
+          </Link>
+        </Reveal>
 
-        {/* Gambar Utama Program */}
+        {/* Gambar Utama Program dalam Bingkai Frosted Glass */}
         {layanan.gambar && (
-          <div className="overflow-hidden rounded-3xl shadow-lg ring-1 ring-slate-900/5">
-            <img
-              src={layanan.gambar}
-              alt={layanan.nama}
-              className="max-h-[460px] w-full object-cover"
-            />
-          </div>
+          <Reveal delay={60}>
+            <div className="glass-panel group rounded-3xl p-2 sm:p-2.5">
+              <div className="overflow-hidden rounded-2xl bg-slate-100">
+                <img
+                  src={layanan.gambar}
+                  alt={layanan.nama}
+                  className="max-h-[460px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </Reveal>
         )}
 
-        {/* Render Terstruktur jika memakai heading ## , atau fallback paragraf rapi */}
+        {/* Render Terstruktur dengan Animasi B (Hover) + C (Mengalir) */}
         {sections ? (
           <div className="space-y-12">
             {sections.map((sec, sIdx) => {
               // CTA / Penutup Banner
               if (sec.cta) {
                 return (
-                  <section
-                    key={sIdx}
-                    className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-darker via-brand-dark to-brand px-7 py-12 text-white shadow-xl shadow-brand/20 sm:px-12 sm:py-14"
-                  >
-                    <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                      <div className="max-w-2xl">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-200">
-                          SMP Muhammadiyah Al-Kautsar PK Kartasura
-                        </p>
-                        <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                          {sec.cta.title}
-                        </h2>
-                        {sec.cta.description && (
-                          <p className="mt-3 text-base leading-relaxed text-emerald-50/95">
-                            {sec.cta.description}
-                          </p>
-                        )}
+                  <Reveal key={sIdx}>
+                    <section className="surface-gradient-dark relative overflow-hidden rounded-3xl border border-emerald-400/20 px-6 py-10 text-white shadow-xl shadow-emerald-950/15 sm:px-12 sm:py-14">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-20 -right-16 h-60 w-60 rounded-full bg-[#0ca678]/30 blur-3xl"
+                      />
+                      <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                        <div className="max-w-2xl">
+                          <SectionKicker light>
+                            SMP Muhammadiyah Al-Kautsar PK Kartasura
+                          </SectionKicker>
+                          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                            {sec.cta.title}
+                          </h2>
+                          {sec.cta.description && (
+                            <p className="mt-3 text-sm leading-relaxed text-emerald-100/90 sm:text-base">
+                              {sec.cta.description}
+                            </p>
+                          )}
+                        </div>
+                        <Link
+                          to="/kontak"
+                          className="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/95 px-7 py-3.5 text-sm font-bold text-[#053b28] shadow-lg backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.98] sm:w-auto sm:text-base"
+                        >
+                          Hubungi Sekolah
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
+                        </Link>
                       </div>
-                      <Link
-                        to="/kontak"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-extrabold text-brand-darker shadow-lg transition hover:bg-brand-soft"
-                      >
-                        Hubungi Sekolah
-                        <ArrowRight className="h-5 w-5" />
-                      </Link>
-                    </div>
-                  </section>
+                    </section>
+                  </Reveal>
                 );
               }
 
@@ -207,146 +217,158 @@ export default function LayananDetailPage() {
               if (sec.cards.length > 0) {
                 return (
                   <section key={sIdx}>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                        <Award className="h-6 w-6" />
-                      </div>
-                      <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                        {sec.heading}
-                      </h2>
-                    </div>
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx} className="mt-3 max-w-3xl text-base text-slate-600">
-                        {p}
-                      </p>
-                    ))}
-                    <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                      {sec.cards.map((card, cIdx) => (
-                        <div
-                          key={cIdx}
-                          className="card-elevated card-elevated-hover flex items-start gap-4 rounded-3xl p-6"
-                        >
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-sm shadow-brand/25">
-                            <CheckCircle2 className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <h3 className="text-lg font-extrabold text-slate-950">
-                              {card.judul}
-                            </h3>
-                            <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
-                              {card.deskripsi}
-                            </p>
-                          </div>
+                    <Reveal>
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-md shadow-brand/20">
+                          <Award className="h-5 w-5" />
                         </div>
+                        <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                          {sec.heading}
+                        </h2>
+                      </div>
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx} className="mt-3 max-w-3xl text-sm text-slate-600 sm:text-base">
+                          {p}
+                        </p>
+                      ))}
+                    </Reveal>
+                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                      {sec.cards.map((card, cIdx) => (
+                        <Reveal key={cIdx} delay={cIdx * 80}>
+                          <div className="card-elevated card-elevated-hover group relative flex h-full items-start gap-4 overflow-hidden rounded-2xl p-5 sm:p-6">
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#007d50] via-[#009b63] to-[#0ca678] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                            />
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-sm shadow-brand/25 transition-transform duration-300 group-hover:scale-105">
+                              <CheckCircle2 className="h-5 w-5" />
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="text-base font-extrabold text-slate-950 transition-colors group-hover:text-brand-dark sm:text-lg">
+                                {card.judul}
+                              </h3>
+                              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                                {card.deskripsi}
+                              </p>
+                            </div>
+                          </div>
+                        </Reveal>
                       ))}
                     </div>
                   </section>
                 );
               }
 
-              // Metode Pembelajaran (Step Cards 01 - 05)
+              // Metode / Materi Pembelajaran (Step Cards 01 - 05)
               if (sec.steps.length > 0) {
                 return (
-                  <section
-                    key={sIdx}
-                    className="rounded-3xl border border-brand/15 bg-gradient-to-b from-brand-tint to-white p-7 sm:p-10"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                        <Layers className="h-6 w-6" />
-                      </div>
-                      <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                        {sec.heading}
-                      </h2>
-                    </div>
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx} className="mt-3 max-w-3xl text-base text-slate-600">
-                        {p}
-                      </p>
-                    ))}
-                    <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {sec.steps.map((step) => (
-                        <div
-                          key={step.nomor}
-                          className="card-elevated card-elevated-hover flex flex-col rounded-3xl p-6"
-                        >
-                          <span className="font-display inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-lg font-extrabold text-brand">
-                            {step.nomor}
-                          </span>
-                          <h3 className="mt-4 text-xl font-bold text-slate-950">
-                            {step.judul}
-                          </h3>
-                          <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                            {step.deskripsi}
-                          </p>
+                  <Reveal key={sIdx}>
+                    <section className="rounded-3xl border border-emerald-900/[0.08] bg-gradient-to-b from-[#edf8f3]/80 via-[#f5fbf8]/60 to-white p-6 sm:p-10">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-md shadow-brand/20">
+                          <Layers className="h-5 w-5" />
                         </div>
+                        <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                          {sec.heading}
+                        </h2>
+                      </div>
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx} className="mt-3 max-w-3xl text-sm text-slate-600 sm:text-base">
+                          {p}
+                        </p>
                       ))}
-                    </div>
-                  </section>
+                      <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {sec.steps.map((step, stepIdx) => (
+                          <Reveal key={step.nomor} delay={stepIdx * 80}>
+                            <div className="card-elevated card-elevated-hover group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
+                              <span
+                                aria-hidden="true"
+                                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#007d50] via-[#009b63] to-[#0ca678] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                              />
+                              <span className="font-display inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-base font-extrabold text-white shadow-sm shadow-brand/25 transition-transform duration-300 group-hover:scale-105">
+                                {step.nomor}
+                              </span>
+                              <h3 className="mt-4 text-lg font-bold text-slate-950 transition-colors group-hover:text-brand-dark sm:text-xl">
+                                {step.judul}
+                              </h3>
+                              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                                {step.deskripsi}
+                              </p>
+                            </div>
+                          </Reveal>
+                        ))}
+                      </div>
+                    </section>
+                  </Reveal>
                 );
               }
 
-              // Program Spesial (Feature Pills/Cards)
+              // Program Spesial / Daftar Ekskul (Feature Pills/Cards)
               if (sec.pills.length > 0) {
                 return (
-                  <section key={sIdx} className="card-elevated rounded-3xl p-7 sm:p-10">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                        <Sparkles className="h-6 w-6" />
-                      </div>
-                      <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                        {sec.heading}
-                      </h2>
-                    </div>
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx} className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
-                        {p}
-                      </p>
-                    ))}
-                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                      {sec.pills.map((pill, pIdx) => (
-                        <div
-                          key={pIdx}
-                          className="flex items-center gap-3 rounded-2xl border border-brand/20 bg-brand-tint/80 px-5 py-4 font-bold text-slate-900"
-                        >
-                          <Star className="h-5 w-5 shrink-0 text-brand" />
-                          <span>{pill}</span>
+                  <Reveal key={sIdx}>
+                    <section className="card-elevated rounded-2xl p-6 sm:p-10">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-md shadow-brand/20">
+                          <Sparkles className="h-5 w-5" />
                         </div>
+                        <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                          {sec.heading}
+                        </h2>
+                      </div>
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx} className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                          {p}
+                        </p>
                       ))}
-                    </div>
-                  </section>
+                      <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                        {sec.pills.map((pill, pIdx) => (
+                          <Reveal key={pIdx} delay={Math.min(pIdx * 45, 320)}>
+                            <div className="card-elevated-hover flex h-full items-center gap-3 rounded-xl border border-brand/20 bg-brand-tint/85 px-4 py-3.5 text-sm font-bold text-slate-900 sm:text-[15px]">
+                              <Star className="h-4 w-4 shrink-0 text-brand" />
+                              <span>{pill}</span>
+                            </div>
+                          </Reveal>
+                        ))}
+                      </div>
+                    </section>
+                  </Reveal>
                 );
               }
 
               // Seksi Paragraf Umum (Tentang Program)
               return (
-                <section key={sIdx} className="card-elevated rounded-3xl p-7 sm:p-10">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                      <BookOpenText className="h-6 w-6" />
+                <Reveal key={sIdx}>
+                  <section className="card-elevated rounded-2xl p-6 sm:p-10">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#009b63] to-[#0ca678] text-white shadow-md shadow-brand/20">
+                        <BookOpenText className="h-5 w-5" />
+                      </div>
+                      <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                        {sec.heading}
+                      </h2>
                     </div>
-                    <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                      {sec.heading}
-                    </h2>
-                  </div>
-                  <div className="mt-5 space-y-4 text-base leading-8 text-slate-700">
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx}>{p}</p>
-                    ))}
-                  </div>
-                </section>
+                    <div className="mt-5 space-y-4 text-[15px] leading-8 text-slate-700 sm:text-base">
+                      {sec.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
+                    </div>
+                  </section>
+                </Reveal>
               );
             })}
           </div>
         ) : (
-          <div className="card-elevated rounded-3xl p-7 sm:p-10">
-            <h2 className="text-2xl font-extrabold text-slate-950">
-              Deskripsi Program
-            </h2>
-            <div className="mt-5 whitespace-pre-line text-base leading-8 text-slate-700">
-              {layanan.deskripsi}
+          <Reveal>
+            <div className="card-elevated rounded-2xl p-6 sm:p-10">
+              <h2 className="text-2xl font-extrabold text-slate-950">
+                Deskripsi Program
+              </h2>
+              <div className="mt-5 whitespace-pre-line text-base leading-8 text-slate-700">
+                {layanan.deskripsi}
+              </div>
             </div>
-          </div>
+          </Reveal>
         )}
       </div>
     </div>

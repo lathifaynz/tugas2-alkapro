@@ -101,10 +101,10 @@ function DesktopDropdown({ label, to, activePrefix, items }) {
         <Link
           to={to}
           onClick={() => setOpen(false)}
-          className={`relative inline-flex items-center gap-1 py-2 text-[15px] font-semibold transition ${
+          className={`relative inline-flex items-center gap-1 py-2 text-[15px] font-semibold transition-colors after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:origin-left after:rounded-full after:bg-gradient-to-r after:from-[#007d50] after:to-[#0ca678] after:transition-transform after:duration-200 ${
             isActive
-              ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-brand"
-              : "text-slate-800 hover:text-brand"
+              ? "text-slate-950 after:scale-x-100"
+              : "text-slate-700 hover:text-brand after:scale-x-0 hover:after:scale-x-100"
           }`}
         >
           {label}
@@ -117,13 +117,13 @@ function DesktopDropdown({ label, to, activePrefix, items }) {
       </div>
 
       {open && (
-        <div className="animate-drawer absolute top-full left-0 z-50 mt-2 w-64 rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/10">
+        <div className="animate-drawer glass-panel absolute top-full left-0 z-50 mt-2.5 w-64 rounded-2xl p-2">
           {items.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-brand-soft hover:text-brand-dark"
+              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-150 hover:translate-x-1 hover:bg-brand-soft/90 hover:text-brand-dark"
             >
               {item.label}
             </Link>
@@ -187,23 +187,23 @@ export default function Layout() {
 
   const headerClass =
     scrolled || mobileOpen
-      ? "fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-xs backdrop-blur-xl transition-all duration-300"
+      ? "fixed top-0 inset-x-0 z-40 border-b border-emerald-900/[0.08] bg-white/80 shadow-[0_8px_28px_-12px_rgba(0,92,59,0.14)] backdrop-blur-xl transition-all duration-300"
       : isHome
-        ? "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/95 via-white/75 to-transparent backdrop-blur-[2px] transition-all duration-300"
-        : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white via-white/90 to-transparent transition-all duration-300";
+        ? "fixed top-0 inset-x-0 z-40 border-b border-transparent bg-white/55 backdrop-blur-md transition-all duration-300"
+        : "fixed top-0 inset-x-0 z-40 border-b border-white/60 bg-white/70 backdrop-blur-md transition-all duration-300";
 
   const navLinkClass = ({ isActive }) =>
-    `relative py-2 text-[15px] font-semibold transition-colors ${
+    `relative py-2 text-[15px] font-semibold transition-colors after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:origin-left after:rounded-full after:bg-gradient-to-r after:from-[#007d50] after:to-[#0ca678] after:transition-transform after:duration-200 ${
       isActive
-        ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand"
-        : "text-slate-700 hover:text-brand"
+        ? "text-slate-950 after:scale-x-100"
+        : "text-slate-700 hover:text-brand after:scale-x-0 hover:after:scale-x-100"
     }`;
 
   return (
     <SiteContext.Provider
       value={{ profil, tautan, siteLoading, siteError, reloadSite: loadSite }}
     >
-      <div className="flex min-h-screen flex-col bg-[#fafbfa]">
+      <div className="flex min-h-screen flex-col bg-[#f8fbfa]">
         {/* Header Editorial Bersih */}
         <header className={headerClass}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
@@ -268,7 +268,7 @@ export default function Layout() {
 
               <Link
                 to={loggedIn ? "/kelola" : "/masuk"}
-                className="ml-2 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand/25 transition hover:bg-brand-dark"
+                className="btn-brand-gradient ml-2 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white"
               >
                 {loggedIn ? (
                   <>
@@ -451,8 +451,9 @@ export default function Layout() {
         </main>
 
         {/* Footer */}
-        <footer className="mt-20 border-t-4 border-brand bg-[#06291d] text-emerald-100">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-12">
+        <footer className="surface-gradient-dark relative mt-20 overflow-hidden border-t border-emerald-400/20 text-emerald-100">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#0ca678]/20 blur-3xl" />
+          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-12">
             {/* Kolom 1: Identitas & Media Sosial */}
             <div className="lg:col-span-4">
               <img

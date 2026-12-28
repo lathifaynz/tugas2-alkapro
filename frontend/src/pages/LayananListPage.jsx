@@ -22,7 +22,7 @@ function ProgramGrid({ items }) {
                   src={item.gambar}
                   alt={item.nama}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.06]"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center bg-brand-soft text-brand">

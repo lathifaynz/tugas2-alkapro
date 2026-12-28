@@ -115,7 +115,7 @@ export default function BeritaListPage() {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[0.98] sm:text-base"
+            className="btn-brand-gradient rounded-xl px-6 py-3 text-sm font-bold text-white sm:text-base"
           >
             Cari
           </button>
@@ -152,7 +152,7 @@ export default function BeritaListPage() {
                           src={item.gambar_sampul}
                           alt={item.judul}
                           loading="lazy"
-                          className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.06]"
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center bg-brand-soft text-brand">

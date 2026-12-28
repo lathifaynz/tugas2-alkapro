@@ -23,13 +23,13 @@ function AgendaTimelineItem({ item, selesai, index }) {
   const { day, month, year } = getDateParts(item.waktu_mulai);
   return (
     <Reveal delay={Math.min(index * 70, 320)}>
-      <div className="relative flex items-start pl-16 sm:pl-24">
+      <div className="group relative flex items-start pl-16 sm:pl-24">
         {/* Node Tanggal pada Garis Timeline */}
         <div
-          className={`absolute top-2 left-0 flex h-12 w-12 flex-col items-center justify-center rounded-xl border-4 border-[#fafbfa] shadow-sm sm:h-16 sm:w-16 sm:rounded-2xl ${
+          className={`absolute top-2 left-0 flex h-12 w-12 flex-col items-center justify-center rounded-xl border-4 border-[#f8fbfa] shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16 sm:rounded-2xl ${
             selesai
               ? "bg-slate-200 text-slate-700"
-              : "bg-brand text-white shadow-brand/20"
+              : "bg-gradient-to-br from-[#007d50] via-[#009b63] to-[#0ca678] text-white shadow-brand/25"
           }`}
         >
           <span className="font-display text-base font-extrabold leading-none sm:text-xl">

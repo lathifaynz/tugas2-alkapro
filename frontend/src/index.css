@@ -4,14 +4,16 @@
   --color-brand: #009b63;
   --color-brand-dark: #007d50;
   --color-brand-darker: #005c3b;
-  --color-brand-soft: #e7f5ee;
-  --color-brand-tint: #f3f7f5;
+  --color-brand-teal: #0ca678;
+  --color-brand-soft: #e6f7f0;
+  --color-brand-tint: #f2faf6;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    overflow-anchor: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -21,8 +23,9 @@
     font-size: 16px;
     line-height: 1.65;
     color: #0f172a;
-    background-color: #fafbfa;
+    background-color: #f8fbfa;
     overflow-x: clip;
+    overflow-anchor: none;
   }
 
   h1,
@@ -33,39 +36,120 @@
   }
 }
 
-/* Permukaan kartu bergaya editorial (rapi, tipis, tidak berlebihan) */
+/* Permukaan Glassmorphism & Gradasi Modern */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 34px -14px rgba(0, 92, 59, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.05);
+}
+
 .card-elevated {
-  background-color: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.085);
-  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  box-shadow:
+    0 6px 22px -8px rgba(15, 23, 42, 0.07),
+    0 2px 6px -2px rgba(0, 155, 99, 0.04);
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms ease;
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease;
 }
 
+/* Animasi B: Fokus Hover Interaktif yang taktil & hidup */
 .card-elevated-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 155, 99, 0.32);
-  box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(0, 155, 99, 0.08);
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 155, 99, 0.38);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 130, 84, 0.22),
+    0 6px 16px -6px rgba(15, 23, 42, 0.07);
 }
 
-/* Animasi masuk halaman & elemen */
-@keyframes fadeUpIn {
+.btn-brand-gradient {
+  background: linear-gradient(135deg, #007d50 0%, #009b63 52%, #0ca678 100%);
+  box-shadow: 0 10px 24px -8px rgba(0, 155, 99, 0.45);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.btn-brand-gradient:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 16px 30px -8px rgba(0, 155, 99, 0.52);
+}
+
+.btn-brand-gradient:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 155, 99, 0.45);
+  color: #007d50;
+  box-shadow: 0 12px 24px -10px rgba(0, 155, 99, 0.18);
+}
+
+.btn-glass:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.surface-gradient-dark {
+  background: linear-gradient(135deg, #042f20 0%, #064e36 52%, #0a6c4c 100%);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(120deg, #00734a 0%, #009b63 48%, #0ca678 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(60% 55% at 86% 18%, rgba(12, 166, 120, 0.15) 0%, rgba(12, 166, 120, 0) 70%),
+    radial-gradient(50% 50% at 10% 82%, rgba(0, 155, 99, 0.1) 0%, rgba(0, 155, 99, 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, #f4fbf8 60%, #f8fbfa 100%);
+}
+
+/* Animasi C: Elegan Mengalir (Flowing Reveal + Stagger) */
+@keyframes flowUpIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -76,75 +160,66 @@
 @keyframes drawerSlide {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-8px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroSlowZoom {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 .animate-page-enter {
-  animation: pageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-drawer {
-  animation: drawerSlide 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-hero-zoom {
-  animation: heroSlowZoom 14s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: drawerSlide 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-1 {
-  animation: fadeUpIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  animation: flowUpIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
 .animate-hero-2 {
-  animation: fadeUpIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: flowUpIn 620ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
 }
 
 .animate-hero-3 {
-  animation: fadeUpIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  animation: flowUpIn 620ms cubic-bezier(0.22, 1, 0.36, 1) 230ms both;
 }
 
-/* Scroll reveal berbasis IntersectionObserver */
+.animate-hero-4 {
+  animation: flowUpIn 680ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+/* Scroll reveal mengalir (Animasi C) */
 .reveal-base {
   opacity: 0;
   will-change: opacity, transform;
   transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-up {
-  transform: translateY(22px);
+  transform: translateY(22px) scale(0.985);
 }
 
 .reveal-left {
-  transform: translateX(-22px);
+  transform: translateX(-20px) scale(0.99);
 }
 
 .reveal-right {
-  transform: translateX(22px);
+  transform: translateX(20px) scale(0.99);
 }
 
 .reveal-none {
-  transform: none;
+  transform: scale(0.985);
 }
 
 .reveal-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Hormati preferensi aksesibilitas pengguna */
@@ -155,10 +230,10 @@
 
   .animate-page-enter,
   .animate-drawer,
-  .animate-hero-zoom,
   .animate-hero-1,
   .animate-hero-2,
-  .animate-hero-3 {
+  .animate-hero-3,
+  .animate-hero-4 {
     animation: none !important;
   }
 

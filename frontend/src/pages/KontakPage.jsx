@@ -87,7 +87,11 @@ export default function KontakPage() {
         <div className="grid gap-8 lg:grid-cols-5">
           {/* Info Kontak */}
           <Reveal direction="left" className="space-y-6 lg:col-span-2">
-            <div className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-[#063826] p-6 text-white shadow-lg sm:p-8">
+            <div className="surface-gradient-dark relative overflow-hidden rounded-3xl border border-emerald-400/20 p-6 text-white shadow-xl shadow-emerald-950/15 sm:p-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#0ca678]/25 blur-3xl"
+              />
               <div className="relative">
                 <h2 className="text-2xl font-extrabold text-white">
                   Informasi
@@ -329,7 +333,7 @@ export default function KontakPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+                className="btn-brand-gradient inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-base font-bold text-white disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-5 w-5" />
                 {submitting ? "Mengirim..." : "Kirim Pesan"}

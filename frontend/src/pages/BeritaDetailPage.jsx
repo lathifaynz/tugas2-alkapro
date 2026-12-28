@@ -12,6 +12,7 @@ import { ApiError, getBeritaDetail, getBeritaList } from "../lib/api";
 import { formatTanggal } from "../lib/format";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ErrorState, LoadingState } from "../components/StateViews";
+import { Reveal } from "../components/Reveal";
 import NotFoundPage from "./NotFoundPage";
 
 export default function BeritaDetailPage() {
@@ -111,37 +112,42 @@ export default function BeritaDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28">
       <Link
         to="/berita"
-        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-brand-dark shadow-2xs transition hover:bg-brand-soft"
+        className="btn-glass group inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-brand-dark"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
         Kembali ke Daftar Berita
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-3">
-        <article className="lg:col-span-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-bold text-brand-dark">
+        <article className="min-w-0 lg:col-span-2">
+          <div className="animate-hero-1 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-xs font-bold text-brand-dark sm:text-sm">
             <Calendar className="h-4 w-4" />
             {formatTanggal(berita.tanggal_terbit)}
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+          <h1 className="animate-hero-2 mt-4 text-2xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
             {berita.judul}
           </h1>
-          <p className="mt-4 text-lg font-medium leading-relaxed text-slate-600">
+          <p className="animate-hero-3 mt-4 text-base font-medium leading-relaxed text-slate-600 sm:text-lg">
             {berita.ringkasan}
           </p>
 
           {berita.gambar_sampul && (
-            <img
-              src={berita.gambar_sampul}
-              alt={berita.judul}
-              className="mt-7 max-h-[480px] w-full rounded-3xl object-cover shadow-lg"
-            />
+            <Reveal delay={60} className="mt-7">
+              <div className="glass-panel overflow-hidden rounded-3xl p-2">
+                <img
+                  src={berita.gambar_sampul}
+                  alt={berita.judul}
+                  className="max-h-[480px] w-full rounded-2xl object-cover"
+                />
+              </div>
+            </Reveal>
           )}
 
-          <div className="card-elevated mt-8 rounded-3xl p-7 sm:p-10">
+          <Reveal delay={100}>
+            <div className="card-elevated mt-8 rounded-2xl p-6 sm:p-10">
             <div className="whitespace-pre-line text-base leading-8 text-slate-700 sm:text-[17px]">
               {berita.isi}
             </div>
@@ -211,34 +217,40 @@ export default function BeritaDetailPage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </article>
 
-        <aside>
-          <div className="card-elevated sticky top-24 rounded-3xl p-7">
-            <h2 className="text-lg font-extrabold text-slate-950">
-              Berita Lainnya
-            </h2>
-            {lainnya.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">
-                Belum ada berita lainnya.
-              </p>
-            ) : (
-              <ul className="mt-5 divide-y divide-slate-100">
-                {lainnya.map((item) => (
-                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
-                    <Link to={`/berita/${item.slug}`} className="group block">
-                      <time className="text-xs font-bold text-brand">
-                        {formatTanggal(item.tanggal_terbit)}
-                      </time>
-                      <h3 className="mt-1 text-[15px] font-bold leading-snug text-slate-800 group-hover:text-brand">
-                        {item.judul}
-                      </h3>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+        <aside className="min-w-0">
+          <Reveal delay={140}>
+            <div className="card-elevated sticky top-24 rounded-2xl p-6 sm:p-7">
+              <h2 className="text-lg font-extrabold text-slate-950">
+                Berita Lainnya
+              </h2>
+              {lainnya.length === 0 ? (
+                <p className="mt-4 text-sm text-slate-500">
+                  Belum ada berita lainnya.
+                </p>
+              ) : (
+                <ul className="mt-5 divide-y divide-slate-100">
+                  {lainnya.map((item) => (
+                    <li key={item.id} className="py-4 first:pt-0 last:pb-0">
+                      <Link
+                        to={`/berita/${item.slug}`}
+                        className="group block transition-transform duration-200 hover:translate-x-1"
+                      >
+                        <time className="text-xs font-bold text-brand">
+                          {formatTanggal(item.tanggal_terbit)}
+                        </time>
+                        <h3 className="mt-1 text-[15px] font-bold leading-snug text-slate-800 transition-colors group-hover:text-brand">
+                          {item.judul}
+                        </h3>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Reveal>
         </aside>
       </div>
     </div>
