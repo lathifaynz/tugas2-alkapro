@@ -19,6 +19,7 @@ import { getPengurus, getProfil } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHeader from "../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
+import { Reveal } from "../components/Reveal";
 
 function getYoutubeEmbedUrl(url) {
   if (!url) return "";
@@ -235,9 +236,10 @@ export default function ProfilPage() {
         description={`${profil?.tagline || "Digital School"} — Mengenal lebih dekat tentang sekolah, perjalanan sejarah, visi, misi, dan pimpinan.`}
       />
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
         {/* 1. Tentang Kami + Video YouTube Profil (Digabung dalam 1 Seksi) */}
-        <section id="tentang" className="card-elevated scroll-mt-28 rounded-3xl p-7 sm:p-10">
+        <Reveal>
+          <section id="tentang" className="card-elevated scroll-mt-28 rounded-2xl p-6 sm:p-10">
           <div className="grid items-start gap-8 lg:grid-cols-12">
             {/* Teks Tentang Kami */}
             <div className={profil?.video_profil_url ? "lg:col-span-6" : "lg:col-span-12"}>
@@ -307,9 +309,11 @@ export default function ProfilPage() {
             </div>
           )}
         </section>
+        </Reveal>
 
         {/* 2. Sejarah Singkat & Timeline Perjalanan Sekolah */}
-        <section id="sejarah" className="card-elevated scroll-mt-28 rounded-3xl p-7 sm:p-10">
+        <Reveal>
+        <section id="sejarah" className="card-elevated scroll-mt-28 rounded-2xl p-6 sm:p-10">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
               <History className="h-6 w-6" />
@@ -358,11 +362,13 @@ export default function ProfilPage() {
             </div>
           )}
         </section>
+        </Reveal>
 
         {/* 3. Visi & Misi (Atas – Bawah) */}
+        <Reveal>
         <div id="visi-misi" className="scroll-mt-28 space-y-6">
           {/* Visi (Atas) */}
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20 sm:p-10">
+          <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-[#063826] p-7 text-white shadow-lg sm:p-10">
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
                 <Compass className="h-7 w-7" />
@@ -379,7 +385,7 @@ export default function ProfilPage() {
           </section>
 
           {/* Misi (Bawah) */}
-          <section className="card-elevated rounded-3xl p-7 sm:p-10">
+          <section className="card-elevated rounded-2xl p-6 sm:p-10">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                 <Target className="h-6 w-6" />
@@ -411,6 +417,7 @@ export default function ProfilPage() {
             </ol>
           </section>
         </div>
+        </Reveal>
 
         {/* 4. Pohon Struktur Pimpinan Sekolah + Carousel Guru & Staff */}
         {(() => {

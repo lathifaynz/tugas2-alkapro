@@ -4,6 +4,7 @@ import { ApiError, kirimPesan } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSite } from "../components/Layout";
 import PageHeader from "../components/PageHeader";
+import { Reveal } from "../components/Reveal";
 
 const GMAPS_EMBED_URL =
   "https://maps.google.com/maps?q=SMP%20Muhammadiyah%20Al-Kautsar%20PK%20Kartasura&t=&z=16&ie=UTF8&iwloc=&output=embed";
@@ -81,11 +82,11 @@ export default function KontakPage() {
         description="Punya pertanyaan seputar program sekolah, kegiatan, atau pendaftaran? Hubungi sekretariat atau kirim pesan langsung."
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-5">
           {/* Info Kontak */}
-          <div className="space-y-6 lg:col-span-2">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-darker via-brand-dark to-brand p-8 text-white shadow-xl shadow-brand/20">
+          <Reveal direction="left" className="space-y-6 lg:col-span-2">
+            <div className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-[#063826] p-6 text-white shadow-lg sm:p-8">
               <div className="relative">
                 <h2 className="text-2xl font-extrabold text-white">
                   Informasi
@@ -163,7 +164,7 @@ export default function KontakPage() {
             </div>
 
             {/* Peta Lokasi Google Maps */}
-            <div className="card-elevated overflow-hidden rounded-3xl p-5">
+            <div className="card-elevated overflow-hidden rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2 pb-3">
                 <h3 className="text-base font-extrabold text-slate-900">
                   Lokasi Sekolah
@@ -188,10 +189,11 @@ export default function KontakPage() {
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Formulir Kontak */}
-          <div className="card-elevated rounded-3xl p-7 sm:p-10 lg:col-span-3">
+          <Reveal direction="right" delay={80} className="lg:col-span-3">
+            <div className="card-elevated rounded-2xl p-6 sm:p-10">
             <h2 className="text-2xl font-extrabold text-emerald-950">
               Kirim Pesan
             </h2>
@@ -326,13 +328,14 @@ export default function KontakPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-5 w-5" />
                 {submitting ? "Mengirim..." : "Kirim Pesan"}
               </button>
             </form>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </div>

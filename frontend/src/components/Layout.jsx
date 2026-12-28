@@ -116,13 +116,13 @@ function DesktopDropdown({ label, to, activePrefix, items }) {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-2 w-64 rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/10">
+        <div className="animate-drawer absolute top-full left-0 z-50 mt-2 w-64 rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/10">
           {items.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-brand-soft hover:text-brand-dark"
+              className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-brand-soft hover:text-brand-dark"
             >
               {item.label}
             </Link>
@@ -167,6 +167,14 @@ export default function Layout() {
   }, []);
 
   useEffect(() => {
+    setMobileOpen(false);
+    setMobileDropdown("");
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -178,45 +186,45 @@ export default function Layout() {
 
   const headerClass =
     scrolled || mobileOpen
-      ? "fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-xl transition-all duration-200"
+      ? "fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-xs backdrop-blur-xl transition-all duration-300"
       : isHome
-        ? "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/90 via-white/65 to-transparent backdrop-blur-[2px] transition-all duration-200"
-        : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white via-white/85 to-transparent transition-all duration-200";
+        ? "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white/95 via-white/75 to-transparent backdrop-blur-[2px] transition-all duration-300"
+        : "fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-white via-white/90 to-transparent transition-all duration-300";
 
   const navLinkClass = ({ isActive }) =>
-    `relative py-2 text-[15px] font-semibold transition ${
+    `relative py-2 text-[15px] font-semibold transition-colors ${
       isActive
-        ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:bg-brand"
-        : "text-slate-800 hover:text-brand"
+        ? "text-slate-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-brand"
+        : "text-slate-700 hover:text-brand"
     }`;
 
   return (
     <SiteContext.Provider
       value={{ profil, tautan, siteLoading, siteError, reloadSite: loadSite }}
     >
-      <div className="flex min-h-screen flex-col bg-[#f8faf9]">
+      <div className="flex min-h-screen flex-col bg-[#fafbfa]">
         {/* Header Editorial Bersih */}
         <header className={headerClass}>
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
             {/* Brand Logo + Stacked Uppercase School Name */}
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3.5"
+              className="flex min-w-0 items-center gap-2.5 sm:gap-3.5"
             >
               <img
                 src="/logo-alkautsar.png"
                 alt="Logo SMP Muhammadiyah Al-Kautsar PK"
-                className="h-12 w-auto shrink-0 object-contain sm:h-14"
+                className="h-10 w-auto shrink-0 object-contain sm:h-12 lg:h-13"
               />
-              <div className="font-display leading-[1.12] tracking-tight text-brand">
-                <span className="block text-[13px] font-extrabold uppercase sm:text-[15px]">
+              <div className="font-display min-w-0 leading-[1.12] tracking-tight text-brand">
+                <span className="block truncate text-[12px] font-extrabold uppercase sm:text-[14px] lg:text-[15px]">
                   SMP Muhammadiyah
                 </span>
-                <span className="block text-[14px] font-extrabold uppercase sm:text-[16px]">
+                <span className="block truncate text-[13px] font-extrabold uppercase sm:text-[15px] lg:text-[16px]">
                   Al-Kautsar PK
                 </span>
-                <span className="block text-[11px] font-bold tracking-wide text-slate-600">
+                <span className="block truncate text-[10px] font-semibold tracking-wide text-slate-600 sm:text-[11px]">
                   {profil?.tagline || "Digital School"}
                 </span>
               </div>
@@ -289,7 +297,7 @@ export default function Layout() {
           {/* Mobile Drawer dengan Accordion Profil & Program */}
           {mobileOpen && (
             <nav
-              className="max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:hidden"
+              className="animate-drawer max-h-[82vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-xl lg:hidden"
               aria-label="Navigasi seluler"
             >
               <div className="flex flex-col gap-1">
@@ -437,13 +445,13 @@ export default function Layout() {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1">
+        <main key={location.pathname} className="animate-page-enter flex-1">
           <Outlet />
         </main>
 
         {/* Footer */}
-        <footer className="mt-20 border-t-4 border-brand bg-gradient-to-br from-[#023825] via-[#012c1d] to-slate-950 text-emerald-100">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
+        <footer className="mt-20 border-t-4 border-brand bg-[#06291d] text-emerald-100">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-12">
             {/* Kolom 1: Identitas & Media Sosial */}
             <div className="lg:col-span-4">
               <img

@@ -1,45 +1,49 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { getLayananList } from "../lib/api";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHeader from "../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
+import { Reveal, SectionKicker } from "../components/Reveal";
 
 function ProgramGrid({ items }) {
   return (
-    <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => (
-        <Link
-          key={item.id}
-          to={`/layanan/${item.slug}`}
-          className="card-elevated card-elevated-hover group flex flex-col overflow-hidden rounded-3xl"
-        >
-          <div className="relative h-56 overflow-hidden bg-slate-100">
-            {item.gambar ? (
-              <img
-                src={item.gambar}
-                alt={item.nama}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center bg-brand-soft text-brand">
-                <BookOpen className="h-12 w-12" />
-              </div>
-            )}
-          </div>
-          <div className="flex flex-1 flex-col p-6">
-            <h3 className="text-xl font-bold leading-snug text-slate-950 group-hover:text-brand">
-              {item.nama}
-            </h3>
-            <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-slate-600">
-              {item.ringkasan}
-            </p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand">
-              Selengkapnya <ArrowRight className="h-4 w-4" />
-            </span>
-          </div>
-        </Link>
+    <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, idx) => (
+        <Reveal key={item.id} delay={idx * 75}>
+          <Link
+            to={`/layanan/${item.slug}`}
+            className="card-elevated card-elevated-hover group flex h-full flex-col overflow-hidden rounded-2xl"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+              {item.gambar ? (
+                <img
+                  src={item.gambar}
+                  alt={item.nama}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center bg-brand-soft text-brand">
+                  <BookOpen className="h-12 w-12" />
+                </div>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <h3 className="text-lg font-bold leading-snug text-slate-950 transition-colors group-hover:text-brand sm:text-xl">
+                {item.nama}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                {item.ringkasan}
+              </p>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">
+                Selengkapnya
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+        </Reveal>
       ))}
     </div>
   );
@@ -93,7 +97,7 @@ export default function LayananListPage() {
         description="Program unggulan akademik, pembinaan tahfidz, pembelajaran ICT, ekstrakurikuler, serta organisasi otonom Muhammadiyah."
       />
 
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         {loading && <LoadingState label="Memuat daftar program..." />}
         {!loading && error && <ErrorState message={error} onRetry={loadData} />}
         {!loading && !error && layanan.length === 0 && (
@@ -102,38 +106,24 @@ export default function LayananListPage() {
 
         {!loading && !error && programUtama.length > 0 && (
           <section>
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                <BookOpen className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
-                  Program Khusus &amp; Minat Bakat
-                </p>
-                <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                  Program Unggulan &amp; Ekstrakurikuler
-                </h2>
-              </div>
-            </div>
+            <Reveal>
+              <SectionKicker>Program Khusus &amp; Minat Bakat</SectionKicker>
+              <h2 className="mt-2.5 text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                Program Unggulan &amp; Ekstrakurikuler
+              </h2>
+            </Reveal>
             <ProgramGrid items={programUtama} />
           </section>
         )}
 
         {!loading && !error && ortomList.length > 0 && (
           <section id="ortom" className="scroll-mt-28">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
-                  Kaderisasi &amp; Ekstrakurikuler Wajib
-                </p>
-                <h2 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                  Organisasi Otonom (Ortom) Muhammadiyah
-                </h2>
-              </div>
-            </div>
+            <Reveal>
+              <SectionKicker>Kaderisasi &amp; Ekstrakurikuler Wajib</SectionKicker>
+              <h2 className="mt-2.5 text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                Organisasi Otonom (Ortom) Muhammadiyah
+              </h2>
+            </Reveal>
             <ProgramGrid items={ortomList} />
           </section>
         )}
