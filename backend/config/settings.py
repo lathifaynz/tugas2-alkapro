@@ -83,8 +83,13 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if DATABASE_URL:
+    db_config = dj_database_url.parse(DATABASE_URL, conn_max_age=0)
+    if "postgresql" in db_config.get("ENGINE", ""):
+        db_config["DISABLE_SERVER_SIDE_CURSORS"] = True
+        db_config.setdefault("OPTIONS", {})
+        db_config["OPTIONS"].setdefault("prepare_threshold", None)
     DATABASES = {
-        "default": dj_database_url.parse(DATABASE_URL, conn_max_age=600),
+        "default": db_config,
     }
 else:
     DATABASES = {
