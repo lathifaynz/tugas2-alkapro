@@ -147,7 +147,7 @@ class Command(BaseCommand):
                 "Meningkatkan kemampuan teknologi informasi"
             ),
             alamat="Jl. Cendana II RT 02A / RW III, Gumpang, Kartasura, Kab. Sukoharjo, Jawa Tengah 57169",
-            telepon="Belum tersedia",
+            telepon="0823-4290-0025",
             email="",
             jam_layanan="Senin–Kamis: 06.50–15.30\nJumat: 06.50–14.00\nSabtu: 06.50–11.00",
             video_profil_url="https://youtu.be/5vcVvIlxxvw",
